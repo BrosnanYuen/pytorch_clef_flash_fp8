@@ -1,0 +1,9 @@
+# torch: the patched fork, run from source (BUILD.md). The installed version must report
+#   2.14.1a0+git<sha> and accept a row-major mat2 in torch._scaled_mm.
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+safetensors==0.8.0
+einops==0.8.2          # required by the kernels-community/fla linear-attention kernel
+numpy

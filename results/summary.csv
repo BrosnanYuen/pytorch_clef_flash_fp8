@@ -1,0 +1,6 @@
+model,train_pairs,n,mcc,accuracy,f1,roc_auc,pr_auc,ece
+clef-flash fp8 single+dynamic,"full 65,802",2099,0.6360,0.8152,0.8018,0.8862,0.8848,0.1594
+clef-flash fp8 single+dynamic,2000,2099,0.4042,0.7018,0.6928,0.7658,0.7754,0.0717
+clef-flash bf16 zero-shot,0,2099,0.3687,0.6770,0.6242,0.7276,0.7563,0.3056
+gemma-4-12B bf16,"full 65,802",2099,0.7065,0.8514,0.8586,0.9229,0.9322,0.1517
+gemma-4-12B fp8 single+dynamic,2000,2099,0.6709,0.8337,0.8247,0.9057,0.9094,0.2203

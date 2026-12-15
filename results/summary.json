@@ -1,0 +1,9 @@
+{
+  "steps": 65802,
+  "updates": 8225,
+  "skipped_batches": 0,
+  "minutes": 708.89,
+  "tokens": 33715546,
+  "world_size": 1,
+  "grad_norm_mean": 1.1692676773948147
+}

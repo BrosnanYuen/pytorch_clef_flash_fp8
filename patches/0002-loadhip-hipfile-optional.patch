@@ -1,0 +1,15 @@
+diff --git a/cmake/public/LoadHIP.cmake b/cmake/public/LoadHIP.cmake
+index 0630940..eec6927 100644
+--- a/cmake/public/LoadHIP.cmake
++++ b/cmake/public/LoadHIP.cmake
+@@ -348,7 +348,9 @@ if(PYTORCH_FOUND_HIP)
+     find_package_and_print_version(hsa-runtime64 REQUIRED)
+     # hipFile is Linux-only and ships with ROCm 7.14 and later, where it is required.
+     if(ROCM_VERSION_DEV VERSION_GREATER_EQUAL "7.14.0")
+-      find_package_and_print_version(hipfile REQUIRED)
++      # hipfile ships with ROCm 7.14+, but this host has ROCm 10.1 without
++      # libhipfile-dev. It is only used for GPUDirect-Storage paths, never GEMM.
++      find_package_and_print_version(hipfile)
+     endif()
+   endif()
+ 

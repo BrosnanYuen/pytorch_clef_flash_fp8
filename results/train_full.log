@@ -1,0 +1,920 @@
+manifest {"model": "models/clef-flash", "train": "data/processed/tv_train.jsonl", "out": "runs/clef_flash_fp8_single_dyn_full", "max_len": 1024, "max_code_tokens": 900, "epochs": 1.0, "lr": 5e-05, "batch_size": 1, "grad_accum": 8, "rank": 16, "alpha": 32, "dropout": 0.05, "targets": "q_proj,k_proj,v_proj,o_proj,out_proj,in_proj_qkv,in_proj_z,in_proj_a,in_proj_b", "warmup": 0.03, "clip": 1.0, "limit": 0, "log_every": 1000, "save_every": 250, "quant": "none", "dtype": "bfloat16", "device": "cuda:0", "seed": 42, "max_minutes": 0, "resume": "", "fp8": true, "use_kernels": "auto", "fp8_fast_accum": true, "fp8_fast_cast": false, "fp8_w_scale": "tensor", "fp8_pow2": true, "profile_steps": 0, "fp8_lm_head": true, "fp8_single_copy": "on", "fp8_calib_start": 0, "fp8_freeze_after": 0, "fp8_keep_base": false, "int8": false, "int8_lm_head": false, "int8_single_copy": "off", "int8_a_scale": "row", "int8_mode": "gemm", "int8_dequant_cache_gib": 0.0, "int8_w_scale": "channel", "expandable_segments": false, "torch": "2.14.1a0+git5c48869", "hip": "7.16.0", "gpu": "AMD Radeon AI PRO R9700", "started_utc": "2026-12-14T04:34:34Z", "world_size": 1, "ddp_rank": 0, "lora_rank": 16}
+tokenizer ok Qwen3_5Tokenizer
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights:   0%|          | 1/760 [00:00<12:09,  1.04it/s]Loading weights:   2%|▏         | 15/760 [00:01<00:39, 18.88it/s]Loading weights:   4%|▍         | 29/760 [00:01<00:19, 37.40it/s]Loading weights:   6%|▌         | 43/760 [00:01<00:12, 55.38it/s]Loading weights:   7%|▋         | 55/760 [00:01<00:10, 68.28it/s]Loading weights:   9%|▉         | 68/760 [00:01<00:08, 81.49it/s]Loading weights:  11%|█         | 82/760 [00:01<00:07, 94.63it/s]Loading weights:  13%|█▎        | 96/760 [00:01<00:06, 106.02it/s]Loading weights:  15%|█▌        | 115/760 [00:01<00:05, 124.30it/s]Loading weights:  17%|█▋        | 130/760 [00:01<00:04, 127.89it/s]Loading weights:  19%|█▉        | 145/760 [00:02<00:04, 133.31it/s]Loading weights:  21%|██        | 160/760 [00:02<00:05, 114.40it/s]Loading weights:  23%|██▎       | 174/760 [00:02<00:04, 119.82it/s]Loading weights:  25%|██▍       | 187/760 [00:02<00:04, 121.58it/s]Loading weights:  27%|██▋       | 202/760 [00:02<00:04, 128.11it/s]Loading weights:  28%|██▊       | 216/760 [00:02<00:04, 131.04it/s]Loading weights:  30%|███       | 230/760 [00:02<00:04, 131.59it/s]Loading weights:  32%|███▏      | 244/760 [00:02<00:03, 132.43it/s]Loading weights:  34%|███▍      | 258/760 [00:02<00:04, 124.92it/s]Loading weights:  36%|███▌      | 274/760 [00:03<00:03, 133.77it/s]Loading weights:  38%|███▊      | 289/760 [00:03<00:03, 136.99it/s]Loading weights:  40%|███▉      | 303/760 [00:03<00:03, 124.56it/s]Loading weights:  42%|████▏     | 316/760 [00:03<00:03, 119.41it/s]Loading weights:  44%|████▎     | 332/760 [00:03<00:03, 126.78it/s]Loading weights:  46%|████▌     | 346/760 [00:03<00:03, 127.35it/s]Loading weights:  47%|████▋     | 360/760 [00:03<00:03, 126.47it/s]Loading weights:  49%|████▉     | 373/760 [00:03<00:03, 119.49it/s]Loading weights:  51%|█████     | 386/760 [00:03<00:03, 119.57it/s]Loading weights:  53%|█████▎    | 400/760 [00:04<00:02, 123.12it/s]Loading weights:  54%|█████▍    | 414/760 [00:04<00:02, 125.20it/s]Loading weights:  56%|█████▌    | 427/760 [00:04<00:02, 125.81it/s]Loading weights:  73%|███████▎  | 554/760 [00:04<00:00, 450.41it/s]Loading weights:  90%|█████████ | 685/760 [00:04<00:00, 693.26it/s]Loading weights: 100%|██████████| 760/760 [00:04<00:00, 166.79it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3002.63it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 3920.61it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 4876.93it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 3716.63it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 4820.99it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 3689.69it/s]
+Fetching 335 files:   0%|          | 0/335 [00:00<?, ?it/s]Fetching 335 files: 100%|██████████| 335/335 [00:00<00:00, 4769.36it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 3191.71it/s]
+model loaded 32.1s arch=Qwen3_5ForConditionalGeneration params=9.41B
+/home/brosnan/torch-fp8/pytorch/.venv/lib/python3.13/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+lora target modules: ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'out_proj', 'in_proj_qkv', 'in_proj_z', 'in_proj_a', 'in_proj_b']
+fp8 single-copy weights: True (patched build)
+[fp8] 248 linears | weight rel-err mean 0.0265 max 0.0268 | cos min 0.999640
+[fp8]   worst base_model.model.model.language_model.layers.5.linear_attn.in_proj_a 32x4096 rel 0.0268 cos 0.999640
+[fp8]   worst base_model.model.model.language_model.layers.29.linear_attn.in_proj_b 32x4096 rel 0.0267 cos 0.999644
+[fp8]   worst base_model.model.model.language_model.layers.21.mlp.down_proj 4096x12288 rel 0.0266 cos 0.999649
+[fp8] resident fp8 weights 6.44 GiB (1 copy; bf16 would be 6.44 GiB)
+[fp8] lm_head quantised 248320x4096 -> 0.95 GiB fp8, freed 1.89 GiB bf16
+fp8 on: 248 linears | weight rel-err mean 0.0265 max 0.0268 cos_min 0.999640 | resident 6.44 GiB
+post-quantise vram 10.28 GiB allocated, 19.41 GiB reserved
+post-fp8 vram 10.28 GiB allocated
+trainable 18,112,512 / 9,427,926,754 (0.192%)
+train samples 65802
+token lengths min=82 med=421 max=978
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+/home/brosnan/models/src/train_lora.py:420: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /home/brosnan/torch-fp8/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  running += float(loss)
+UPDATE 10/8226 lr 2.24e-06 gnorm 33.351 elapsed 0.9min peakvram 12.5GB
+UPDATE 20/8226 lr 4.27e-06 gnorm 34.597 elapsed 1.8min peakvram 12.5GB
+UPDATE 30/8226 lr 6.30e-06 gnorm 49.545 elapsed 2.7min peakvram 12.5GB
+UPDATE 40/8226 lr 8.33e-06 gnorm 34.599 elapsed 3.5min peakvram 12.5GB
+UPDATE 50/8226 lr 1.04e-05 gnorm 31.978 elapsed 4.4min peakvram 12.5GB
+UPDATE 60/8226 lr 1.24e-05 gnorm 22.140 elapsed 5.3min peakvram 12.5GB
+UPDATE 70/8226 lr 1.44e-05 gnorm 8.377 elapsed 6.1min peakvram 12.5GB
+UPDATE 80/8226 lr 1.65e-05 gnorm 6.413 elapsed 7.0min peakvram 12.5GB
+UPDATE 90/8226 lr 1.85e-05 gnorm 4.281 elapsed 7.8min peakvram 12.5GB
+UPDATE 100/8226 lr 2.05e-05 gnorm 1.957 elapsed 8.7min peakvram 12.5GB
+UPDATE 110/8226 lr 2.26e-05 gnorm 1.630 elapsed 9.6min peakvram 12.5GB
+UPDATE 120/8226 lr 2.46e-05 gnorm 2.263 elapsed 10.4min peakvram 12.5GB
+epoch 0 step 1000/65802 loss 2.3479 sup=2 tok/s 787 vram 12.5GB
+UPDATE 130/8226 lr 2.66e-05 gnorm 2.244 elapsed 11.3min peakvram 12.5GB
+UPDATE 140/8226 lr 2.87e-05 gnorm 1.690 elapsed 12.2min peakvram 12.5GB
+UPDATE 150/8226 lr 3.07e-05 gnorm 1.923 elapsed 13.1min peakvram 12.5GB
+UPDATE 160/8226 lr 3.27e-05 gnorm 1.540 elapsed 13.9min peakvram 12.5GB
+UPDATE 170/8226 lr 3.48e-05 gnorm 1.351 elapsed 14.8min peakvram 12.5GB
+UPDATE 180/8226 lr 3.68e-05 gnorm 1.167 elapsed 15.7min peakvram 12.5GB
+UPDATE 190/8226 lr 3.88e-05 gnorm 0.875 elapsed 16.6min peakvram 12.5GB
+UPDATE 200/8226 lr 4.09e-05 gnorm 0.801 elapsed 17.5min peakvram 12.5GB
+UPDATE 210/8226 lr 4.29e-05 gnorm 1.098 elapsed 18.4min peakvram 12.5GB
+UPDATE 220/8226 lr 4.49e-05 gnorm 0.979 elapsed 19.2min peakvram 12.5GB
+UPDATE 230/8226 lr 4.70e-05 gnorm 2.304 elapsed 20.2min peakvram 12.5GB
+UPDATE 240/8226 lr 4.90e-05 gnorm 2.421 elapsed 21.0min peakvram 12.5GB
+UPDATE 250/8226 lr 5.00e-05 gnorm 0.661 elapsed 21.9min peakvram 12.5GB
+epoch 0 step 2000/65802 loss 0.3633 sup=2 tok/s 783 vram 12.5GB
+UPDATE 260/8226 lr 5.00e-05 gnorm 0.642 elapsed 22.8min peakvram 12.5GB
+UPDATE 270/8226 lr 5.00e-05 gnorm 1.156 elapsed 23.7min peakvram 12.5GB
+UPDATE 280/8226 lr 5.00e-05 gnorm 0.632 elapsed 24.5min peakvram 12.5GB
+UPDATE 290/8226 lr 5.00e-05 gnorm 0.806 elapsed 25.4min peakvram 12.5GB
+UPDATE 300/8226 lr 5.00e-05 gnorm 0.623 elapsed 26.3min peakvram 12.5GB
+UPDATE 310/8226 lr 5.00e-05 gnorm 0.936 elapsed 27.2min peakvram 12.5GB
+UPDATE 320/8226 lr 5.00e-05 gnorm 1.420 elapsed 28.0min peakvram 12.5GB
+UPDATE 330/8226 lr 5.00e-05 gnorm 0.754 elapsed 28.9min peakvram 12.5GB
+UPDATE 340/8226 lr 5.00e-05 gnorm 0.529 elapsed 29.8min peakvram 12.5GB
+UPDATE 350/8226 lr 5.00e-05 gnorm 0.869 elapsed 30.6min peakvram 12.5GB
+UPDATE 360/8226 lr 5.00e-05 gnorm 1.065 elapsed 31.5min peakvram 12.5GB
+UPDATE 370/8226 lr 5.00e-05 gnorm 0.725 elapsed 32.4min peakvram 12.5GB
+epoch 0 step 3000/65802 loss 0.3513 sup=2 tok/s 783 vram 12.5GB
+UPDATE 380/8226 lr 5.00e-05 gnorm 4.822 elapsed 33.2min peakvram 12.5GB
+UPDATE 390/8226 lr 5.00e-05 gnorm 2.286 elapsed 34.1min peakvram 12.5GB
+UPDATE 400/8226 lr 5.00e-05 gnorm 1.176 elapsed 34.9min peakvram 12.5GB
+UPDATE 410/8226 lr 4.99e-05 gnorm 0.652 elapsed 35.8min peakvram 12.5GB
+UPDATE 420/8226 lr 4.99e-05 gnorm 0.746 elapsed 36.7min peakvram 12.5GB
+UPDATE 430/8226 lr 4.99e-05 gnorm 0.792 elapsed 37.6min peakvram 12.5GB
+UPDATE 440/8226 lr 4.99e-05 gnorm 2.133 elapsed 38.4min peakvram 12.5GB
+UPDATE 450/8226 lr 4.99e-05 gnorm 0.506 elapsed 39.3min peakvram 12.5GB
+UPDATE 460/8226 lr 4.99e-05 gnorm 0.805 elapsed 40.2min peakvram 12.5GB
+UPDATE 470/8226 lr 4.99e-05 gnorm 0.412 elapsed 41.0min peakvram 12.5GB
+UPDATE 480/8226 lr 4.99e-05 gnorm 0.476 elapsed 41.9min peakvram 12.5GB
+UPDATE 490/8226 lr 4.99e-05 gnorm 0.536 elapsed 42.8min peakvram 12.5GB
+UPDATE 500/8226 lr 4.99e-05 gnorm 0.596 elapsed 43.7min peakvram 12.5GB
+epoch 0 step 4000/65802 loss 0.3583 sup=2 tok/s 785 vram 12.5GB
+UPDATE 510/8226 lr 4.99e-05 gnorm 0.540 elapsed 44.6min peakvram 12.5GB
+UPDATE 520/8226 lr 4.99e-05 gnorm 0.453 elapsed 45.5min peakvram 12.5GB
+UPDATE 530/8226 lr 4.98e-05 gnorm 0.729 elapsed 46.3min peakvram 12.5GB
+UPDATE 540/8226 lr 4.98e-05 gnorm 3.098 elapsed 47.2min peakvram 12.5GB
+UPDATE 550/8226 lr 4.98e-05 gnorm 0.853 elapsed 48.1min peakvram 12.5GB
+UPDATE 560/8226 lr 4.98e-05 gnorm 0.870 elapsed 49.0min peakvram 12.5GB
+UPDATE 570/8226 lr 4.98e-05 gnorm 1.468 elapsed 49.8min peakvram 12.5GB
+UPDATE 580/8226 lr 4.98e-05 gnorm 0.973 elapsed 50.7min peakvram 12.5GB
+UPDATE 590/8226 lr 4.98e-05 gnorm 0.880 elapsed 51.6min peakvram 12.5GB
+UPDATE 600/8226 lr 4.98e-05 gnorm 1.198 elapsed 52.5min peakvram 12.5GB
+UPDATE 610/8226 lr 4.97e-05 gnorm 1.687 elapsed 53.4min peakvram 12.5GB
+UPDATE 620/8226 lr 4.97e-05 gnorm 2.440 elapsed 54.3min peakvram 12.5GB
+epoch 0 step 5000/65802 loss 0.3480 sup=2 tok/s 787 vram 12.5GB
+UPDATE 630/8226 lr 4.97e-05 gnorm 2.483 elapsed 55.1min peakvram 12.5GB
+UPDATE 640/8226 lr 4.97e-05 gnorm 0.966 elapsed 56.0min peakvram 12.5GB
+UPDATE 650/8226 lr 4.97e-05 gnorm 1.007 elapsed 56.9min peakvram 12.5GB
+UPDATE 660/8226 lr 4.97e-05 gnorm 2.769 elapsed 57.8min peakvram 12.5GB
+UPDATE 670/8226 lr 4.97e-05 gnorm 2.943 elapsed 58.6min peakvram 12.5GB
+UPDATE 680/8226 lr 4.96e-05 gnorm 1.256 elapsed 59.5min peakvram 12.5GB
+UPDATE 690/8226 lr 4.96e-05 gnorm 0.695 elapsed 60.4min peakvram 12.5GB
+UPDATE 700/8226 lr 4.96e-05 gnorm 0.650 elapsed 61.2min peakvram 12.5GB
+UPDATE 710/8226 lr 4.96e-05 gnorm 0.518 elapsed 62.1min peakvram 12.5GB
+UPDATE 720/8226 lr 4.96e-05 gnorm 0.453 elapsed 63.0min peakvram 12.5GB
+UPDATE 730/8226 lr 4.95e-05 gnorm 0.665 elapsed 63.9min peakvram 12.5GB
+UPDATE 740/8226 lr 4.95e-05 gnorm 0.388 elapsed 64.9min peakvram 12.5GB
+UPDATE 750/8226 lr 4.95e-05 gnorm 0.641 elapsed 65.7min peakvram 12.5GB
+epoch 0 step 6000/65802 loss 0.3515 sup=2 tok/s 788 vram 12.5GB
+UPDATE 760/8226 lr 4.95e-05 gnorm 1.183 elapsed 66.7min peakvram 12.5GB
+UPDATE 770/8226 lr 4.95e-05 gnorm 1.339 elapsed 67.5min peakvram 12.5GB
+UPDATE 780/8226 lr 4.94e-05 gnorm 1.130 elapsed 68.4min peakvram 12.5GB
+UPDATE 790/8226 lr 4.94e-05 gnorm 0.882 elapsed 69.2min peakvram 12.5GB
+UPDATE 800/8226 lr 4.94e-05 gnorm 0.591 elapsed 70.1min peakvram 12.5GB
+UPDATE 810/8226 lr 4.94e-05 gnorm 0.877 elapsed 71.0min peakvram 12.5GB
+UPDATE 820/8226 lr 4.94e-05 gnorm 1.058 elapsed 71.8min peakvram 12.5GB
+UPDATE 830/8226 lr 4.93e-05 gnorm 2.711 elapsed 72.7min peakvram 12.5GB
+UPDATE 840/8226 lr 4.93e-05 gnorm 1.176 elapsed 73.5min peakvram 12.5GB
+UPDATE 850/8226 lr 4.93e-05 gnorm 1.234 elapsed 74.3min peakvram 12.5GB
+UPDATE 860/8226 lr 4.93e-05 gnorm 0.547 elapsed 75.2min peakvram 12.5GB
+UPDATE 870/8226 lr 4.92e-05 gnorm 1.478 elapsed 76.1min peakvram 12.5GB
+epoch 0 step 7000/65802 loss 0.3543 sup=2 tok/s 788 vram 12.5GB
+UPDATE 880/8226 lr 4.92e-05 gnorm 0.673 elapsed 76.9min peakvram 12.5GB
+UPDATE 890/8226 lr 4.92e-05 gnorm 0.442 elapsed 77.8min peakvram 12.5GB
+UPDATE 900/8226 lr 4.92e-05 gnorm 0.694 elapsed 78.5min peakvram 12.5GB
+UPDATE 910/8226 lr 4.92e-05 gnorm 1.048 elapsed 79.4min peakvram 12.5GB
+UPDATE 920/8226 lr 4.91e-05 gnorm 0.991 elapsed 80.3min peakvram 12.5GB
+UPDATE 930/8226 lr 4.91e-05 gnorm 1.403 elapsed 81.1min peakvram 12.5GB
+UPDATE 940/8226 lr 4.91e-05 gnorm 0.673 elapsed 82.0min peakvram 12.5GB
+UPDATE 950/8226 lr 4.90e-05 gnorm 0.595 elapsed 82.9min peakvram 12.5GB
+UPDATE 960/8226 lr 4.90e-05 gnorm 0.739 elapsed 83.7min peakvram 12.5GB
+UPDATE 970/8226 lr 4.90e-05 gnorm 0.758 elapsed 84.6min peakvram 12.5GB
+UPDATE 980/8226 lr 4.90e-05 gnorm 1.265 elapsed 85.5min peakvram 12.5GB
+UPDATE 990/8226 lr 4.89e-05 gnorm 0.808 elapsed 86.4min peakvram 12.5GB
+UPDATE 1000/8226 lr 4.89e-05 gnorm 3.220 elapsed 87.2min peakvram 12.5GB
+epoch 0 step 8000/65802 loss 0.3436 sup=2 tok/s 789 vram 12.5GB
+UPDATE 1010/8226 lr 4.89e-05 gnorm 1.320 elapsed 88.1min peakvram 12.5GB
+UPDATE 1020/8226 lr 4.88e-05 gnorm 0.720 elapsed 88.9min peakvram 12.5GB
+UPDATE 1030/8226 lr 4.88e-05 gnorm 2.129 elapsed 89.8min peakvram 12.5GB
+UPDATE 1040/8226 lr 4.88e-05 gnorm 1.152 elapsed 90.7min peakvram 12.5GB
+UPDATE 1050/8226 lr 4.88e-05 gnorm 0.666 elapsed 91.5min peakvram 12.5GB
+UPDATE 1060/8226 lr 4.87e-05 gnorm 0.792 elapsed 92.4min peakvram 12.5GB
+UPDATE 1070/8226 lr 4.87e-05 gnorm 0.845 elapsed 93.3min peakvram 12.5GB
+UPDATE 1080/8226 lr 4.87e-05 gnorm 0.791 elapsed 94.2min peakvram 12.5GB
+UPDATE 1090/8226 lr 4.86e-05 gnorm 0.982 elapsed 95.0min peakvram 12.5GB
+UPDATE 1100/8226 lr 4.86e-05 gnorm 0.668 elapsed 95.8min peakvram 12.5GB
+UPDATE 1110/8226 lr 4.86e-05 gnorm 0.620 elapsed 96.6min peakvram 12.5GB
+UPDATE 1120/8226 lr 4.85e-05 gnorm 0.587 elapsed 97.5min peakvram 12.5GB
+epoch 0 step 9000/65802 loss 0.3399 sup=2 tok/s 788 vram 12.5GB
+UPDATE 1130/8226 lr 4.85e-05 gnorm 0.665 elapsed 98.3min peakvram 12.5GB
+UPDATE 1140/8226 lr 4.85e-05 gnorm 0.845 elapsed 99.2min peakvram 12.5GB
+UPDATE 1150/8226 lr 4.84e-05 gnorm 4.116 elapsed 100.1min peakvram 12.5GB
+UPDATE 1160/8226 lr 4.84e-05 gnorm 2.498 elapsed 101.0min peakvram 12.5GB
+UPDATE 1170/8226 lr 4.84e-05 gnorm 1.004 elapsed 101.8min peakvram 12.5GB
+UPDATE 1180/8226 lr 4.83e-05 gnorm 0.455 elapsed 102.7min peakvram 12.5GB
+UPDATE 1190/8226 lr 4.83e-05 gnorm 0.435 elapsed 103.6min peakvram 12.5GB
+UPDATE 1200/8226 lr 4.83e-05 gnorm 0.576 elapsed 104.4min peakvram 12.5GB
+UPDATE 1210/8226 lr 4.82e-05 gnorm 0.647 elapsed 105.3min peakvram 12.5GB
+UPDATE 1220/8226 lr 4.82e-05 gnorm 0.951 elapsed 106.2min peakvram 12.5GB
+UPDATE 1230/8226 lr 4.81e-05 gnorm 0.787 elapsed 107.0min peakvram 12.5GB
+UPDATE 1240/8226 lr 4.81e-05 gnorm 0.622 elapsed 107.9min peakvram 12.5GB
+UPDATE 1250/8226 lr 4.81e-05 gnorm 0.507 elapsed 108.8min peakvram 12.5GB
+epoch 0 step 10000/65802 loss 0.3487 sup=2 tok/s 789 vram 12.5GB
+UPDATE 1260/8226 lr 4.80e-05 gnorm 0.791 elapsed 109.6min peakvram 12.5GB
+UPDATE 1270/8226 lr 4.80e-05 gnorm 0.568 elapsed 110.5min peakvram 12.5GB
+UPDATE 1280/8226 lr 4.80e-05 gnorm 0.935 elapsed 111.4min peakvram 12.5GB
+UPDATE 1290/8226 lr 4.79e-05 gnorm 0.898 elapsed 112.2min peakvram 12.5GB
+UPDATE 1300/8226 lr 4.79e-05 gnorm 0.946 elapsed 113.1min peakvram 12.5GB
+UPDATE 1310/8226 lr 4.78e-05 gnorm 0.481 elapsed 114.0min peakvram 12.5GB
+UPDATE 1320/8226 lr 4.78e-05 gnorm 0.464 elapsed 114.9min peakvram 12.5GB
+UPDATE 1330/8226 lr 4.78e-05 gnorm 0.718 elapsed 115.8min peakvram 12.5GB
+UPDATE 1340/8226 lr 4.77e-05 gnorm 1.689 elapsed 116.6min peakvram 12.5GB
+UPDATE 1350/8226 lr 4.77e-05 gnorm 1.942 elapsed 117.5min peakvram 12.5GB
+UPDATE 1360/8226 lr 4.76e-05 gnorm 0.947 elapsed 118.4min peakvram 12.5GB
+UPDATE 1370/8226 lr 4.76e-05 gnorm 3.747 elapsed 119.2min peakvram 12.5GB
+epoch 0 step 11000/65802 loss 0.3461 sup=2 tok/s 790 vram 12.5GB
+UPDATE 1380/8226 lr 4.75e-05 gnorm 2.136 elapsed 120.1min peakvram 12.5GB
+UPDATE 1390/8226 lr 4.75e-05 gnorm 0.917 elapsed 121.0min peakvram 12.5GB
+UPDATE 1400/8226 lr 4.75e-05 gnorm 0.559 elapsed 121.9min peakvram 12.5GB
+UPDATE 1410/8226 lr 4.74e-05 gnorm 1.264 elapsed 122.8min peakvram 12.5GB
+UPDATE 1420/8226 lr 4.74e-05 gnorm 0.629 elapsed 123.6min peakvram 12.5GB
+UPDATE 1430/8226 lr 4.73e-05 gnorm 0.846 elapsed 124.4min peakvram 12.5GB
+UPDATE 1440/8226 lr 4.73e-05 gnorm 1.263 elapsed 125.3min peakvram 12.5GB
+UPDATE 1450/8226 lr 4.72e-05 gnorm 0.840 elapsed 126.2min peakvram 12.5GB
+UPDATE 1460/8226 lr 4.72e-05 gnorm 1.473 elapsed 127.1min peakvram 12.5GB
+UPDATE 1470/8226 lr 4.72e-05 gnorm 3.815 elapsed 127.9min peakvram 12.5GB
+UPDATE 1480/8226 lr 4.71e-05 gnorm 1.390 elapsed 128.7min peakvram 12.5GB
+UPDATE 1490/8226 lr 4.71e-05 gnorm 0.822 elapsed 129.6min peakvram 12.5GB
+UPDATE 1500/8226 lr 4.70e-05 gnorm 1.780 elapsed 130.4min peakvram 12.5GB
+epoch 0 step 12000/65802 loss 0.3346 sup=2 tok/s 791 vram 12.5GB
+UPDATE 1510/8226 lr 4.70e-05 gnorm 5.397 elapsed 131.3min peakvram 12.5GB
+UPDATE 1520/8226 lr 4.69e-05 gnorm 1.772 elapsed 132.2min peakvram 12.5GB
+UPDATE 1530/8226 lr 4.69e-05 gnorm 2.104 elapsed 133.1min peakvram 12.5GB
+UPDATE 1540/8226 lr 4.68e-05 gnorm 2.536 elapsed 133.9min peakvram 12.5GB
+UPDATE 1550/8226 lr 4.68e-05 gnorm 2.739 elapsed 134.8min peakvram 12.5GB
+UPDATE 1560/8226 lr 4.67e-05 gnorm 0.755 elapsed 135.6min peakvram 12.5GB
+UPDATE 1570/8226 lr 4.67e-05 gnorm 0.875 elapsed 136.5min peakvram 12.5GB
+UPDATE 1580/8226 lr 4.66e-05 gnorm 0.590 elapsed 137.3min peakvram 12.5GB
+UPDATE 1590/8226 lr 4.66e-05 gnorm 0.732 elapsed 138.1min peakvram 12.5GB
+UPDATE 1600/8226 lr 4.65e-05 gnorm 0.908 elapsed 139.0min peakvram 12.5GB
+UPDATE 1610/8226 lr 4.65e-05 gnorm 0.487 elapsed 139.9min peakvram 12.5GB
+UPDATE 1620/8226 lr 4.64e-05 gnorm 0.496 elapsed 140.7min peakvram 12.5GB
+epoch 0 step 13000/65802 loss 0.3509 sup=2 tok/s 790 vram 12.5GB
+UPDATE 1630/8226 lr 4.64e-05 gnorm 0.564 elapsed 141.5min peakvram 12.5GB
+UPDATE 1640/8226 lr 4.63e-05 gnorm 0.553 elapsed 142.4min peakvram 12.5GB
+UPDATE 1650/8226 lr 4.63e-05 gnorm 0.978 elapsed 143.3min peakvram 12.5GB
+UPDATE 1660/8226 lr 4.62e-05 gnorm 1.743 elapsed 144.1min peakvram 12.5GB
+UPDATE 1670/8226 lr 4.62e-05 gnorm 1.230 elapsed 145.0min peakvram 12.5GB
+UPDATE 1680/8226 lr 4.61e-05 gnorm 0.731 elapsed 145.9min peakvram 12.5GB
+UPDATE 1690/8226 lr 4.61e-05 gnorm 0.904 elapsed 146.7min peakvram 12.5GB
+UPDATE 1700/8226 lr 4.60e-05 gnorm 1.106 elapsed 147.6min peakvram 12.5GB
+UPDATE 1710/8226 lr 4.60e-05 gnorm 1.220 elapsed 148.5min peakvram 12.5GB
+UPDATE 1720/8226 lr 4.59e-05 gnorm 0.612 elapsed 149.4min peakvram 12.5GB
+UPDATE 1730/8226 lr 4.59e-05 gnorm 0.426 elapsed 150.3min peakvram 12.5GB
+UPDATE 1740/8226 lr 4.58e-05 gnorm 0.483 elapsed 151.2min peakvram 12.5GB
+UPDATE 1750/8226 lr 4.57e-05 gnorm 0.631 elapsed 152.0min peakvram 12.5GB
+epoch 0 step 14000/65802 loss 0.3456 sup=2 tok/s 791 vram 12.5GB
+UPDATE 1760/8226 lr 4.57e-05 gnorm 0.517 elapsed 152.9min peakvram 12.5GB
+UPDATE 1770/8226 lr 4.56e-05 gnorm 0.686 elapsed 153.7min peakvram 12.5GB
+UPDATE 1780/8226 lr 4.56e-05 gnorm 0.560 elapsed 154.6min peakvram 12.5GB
+UPDATE 1790/8226 lr 4.55e-05 gnorm 0.575 elapsed 155.5min peakvram 12.5GB
+UPDATE 1800/8226 lr 4.55e-05 gnorm 1.692 elapsed 156.4min peakvram 12.5GB
+UPDATE 1810/8226 lr 4.54e-05 gnorm 0.638 elapsed 157.2min peakvram 12.5GB
+UPDATE 1820/8226 lr 4.54e-05 gnorm 0.713 elapsed 158.1min peakvram 12.5GB
+UPDATE 1830/8226 lr 4.53e-05 gnorm 0.861 elapsed 158.9min peakvram 12.5GB
+UPDATE 1840/8226 lr 4.52e-05 gnorm 1.760 elapsed 159.7min peakvram 12.5GB
+UPDATE 1850/8226 lr 4.52e-05 gnorm 0.743 elapsed 160.6min peakvram 12.5GB
+UPDATE 1860/8226 lr 4.51e-05 gnorm 1.083 elapsed 161.4min peakvram 12.5GB
+UPDATE 1870/8226 lr 4.51e-05 gnorm 1.199 elapsed 162.3min peakvram 12.5GB
+epoch 0 step 15000/65802 loss 0.3397 sup=2 tok/s 792 vram 12.5GB
+UPDATE 1880/8226 lr 4.50e-05 gnorm 1.312 elapsed 163.2min peakvram 12.5GB
+UPDATE 1890/8226 lr 4.49e-05 gnorm 1.769 elapsed 164.1min peakvram 12.5GB
+UPDATE 1900/8226 lr 4.49e-05 gnorm 1.185 elapsed 164.9min peakvram 12.5GB
+UPDATE 1910/8226 lr 4.48e-05 gnorm 0.810 elapsed 165.8min peakvram 12.5GB
+UPDATE 1920/8226 lr 4.48e-05 gnorm 0.498 elapsed 166.7min peakvram 12.5GB
+UPDATE 1930/8226 lr 4.47e-05 gnorm 0.914 elapsed 167.5min peakvram 12.5GB
+UPDATE 1940/8226 lr 4.46e-05 gnorm 0.912 elapsed 168.4min peakvram 12.5GB
+UPDATE 1950/8226 lr 4.46e-05 gnorm 0.881 elapsed 169.3min peakvram 12.5GB
+UPDATE 1960/8226 lr 4.45e-05 gnorm 0.860 elapsed 170.2min peakvram 12.5GB
+UPDATE 1970/8226 lr 4.45e-05 gnorm 0.498 elapsed 171.0min peakvram 12.5GB
+UPDATE 1980/8226 lr 4.44e-05 gnorm 0.616 elapsed 171.9min peakvram 12.5GB
+UPDATE 1990/8226 lr 4.43e-05 gnorm 0.539 elapsed 172.8min peakvram 12.5GB
+UPDATE 2000/8226 lr 4.43e-05 gnorm 0.680 elapsed 173.7min peakvram 12.5GB
+epoch 0 step 16000/65802 loss 0.3420 sup=2 tok/s 792 vram 12.5GB
+UPDATE 2010/8226 lr 4.42e-05 gnorm 0.938 elapsed 174.5min peakvram 12.5GB
+UPDATE 2020/8226 lr 4.41e-05 gnorm 0.456 elapsed 175.3min peakvram 12.5GB
+UPDATE 2030/8226 lr 4.41e-05 gnorm 0.719 elapsed 176.2min peakvram 12.5GB
+UPDATE 2040/8226 lr 4.40e-05 gnorm 0.648 elapsed 177.1min peakvram 12.5GB
+UPDATE 2050/8226 lr 4.40e-05 gnorm 1.118 elapsed 177.9min peakvram 12.5GB
+UPDATE 2060/8226 lr 4.39e-05 gnorm 1.066 elapsed 178.7min peakvram 12.5GB
+UPDATE 2070/8226 lr 4.38e-05 gnorm 1.245 elapsed 179.6min peakvram 12.5GB
+UPDATE 2080/8226 lr 4.38e-05 gnorm 0.478 elapsed 180.4min peakvram 12.5GB
+UPDATE 2090/8226 lr 4.37e-05 gnorm 0.490 elapsed 181.3min peakvram 12.5GB
+UPDATE 2100/8226 lr 4.36e-05 gnorm 0.522 elapsed 182.1min peakvram 12.5GB
+UPDATE 2110/8226 lr 4.36e-05 gnorm 0.507 elapsed 183.0min peakvram 12.5GB
+UPDATE 2120/8226 lr 4.35e-05 gnorm 0.608 elapsed 183.9min peakvram 12.5GB
+epoch 0 step 17000/65802 loss 0.3408 sup=2 tok/s 792 vram 12.5GB
+UPDATE 2130/8226 lr 4.34e-05 gnorm 0.645 elapsed 184.7min peakvram 12.5GB
+UPDATE 2140/8226 lr 4.34e-05 gnorm 0.546 elapsed 185.6min peakvram 12.5GB
+UPDATE 2150/8226 lr 4.33e-05 gnorm 0.865 elapsed 186.4min peakvram 12.5GB
+UPDATE 2160/8226 lr 4.32e-05 gnorm 0.798 elapsed 187.3min peakvram 12.5GB
+UPDATE 2170/8226 lr 4.32e-05 gnorm 0.982 elapsed 188.2min peakvram 12.5GB
+UPDATE 2180/8226 lr 4.31e-05 gnorm 1.089 elapsed 189.1min peakvram 12.5GB
+UPDATE 2190/8226 lr 4.30e-05 gnorm 0.612 elapsed 190.0min peakvram 12.5GB
+UPDATE 2200/8226 lr 4.30e-05 gnorm 0.953 elapsed 190.8min peakvram 12.5GB
+UPDATE 2210/8226 lr 4.29e-05 gnorm 0.732 elapsed 191.6min peakvram 12.5GB
+UPDATE 2220/8226 lr 4.28e-05 gnorm 0.663 elapsed 192.5min peakvram 12.5GB
+UPDATE 2230/8226 lr 4.28e-05 gnorm 0.732 elapsed 193.4min peakvram 12.5GB
+UPDATE 2240/8226 lr 4.27e-05 gnorm 0.889 elapsed 194.3min peakvram 12.5GB
+UPDATE 2250/8226 lr 4.26e-05 gnorm 1.151 elapsed 195.1min peakvram 12.5GB
+epoch 0 step 18000/65802 loss 0.3313 sup=2 tok/s 792 vram 12.5GB
+UPDATE 2260/8226 lr 4.25e-05 gnorm 1.142 elapsed 196.0min peakvram 12.5GB
+UPDATE 2270/8226 lr 4.25e-05 gnorm 0.919 elapsed 196.8min peakvram 12.5GB
+UPDATE 2280/8226 lr 4.24e-05 gnorm 0.890 elapsed 197.6min peakvram 12.5GB
+UPDATE 2290/8226 lr 4.23e-05 gnorm 0.639 elapsed 198.4min peakvram 12.5GB
+UPDATE 2300/8226 lr 4.23e-05 gnorm 1.197 elapsed 199.2min peakvram 12.5GB
+UPDATE 2310/8226 lr 4.22e-05 gnorm 0.779 elapsed 200.1min peakvram 12.5GB
+UPDATE 2320/8226 lr 4.21e-05 gnorm 1.202 elapsed 201.0min peakvram 12.5GB
+UPDATE 2330/8226 lr 4.20e-05 gnorm 1.243 elapsed 201.8min peakvram 12.5GB
+UPDATE 2340/8226 lr 4.20e-05 gnorm 0.993 elapsed 202.7min peakvram 12.5GB
+UPDATE 2350/8226 lr 4.19e-05 gnorm 1.012 elapsed 203.5min peakvram 12.5GB
+UPDATE 2360/8226 lr 4.18e-05 gnorm 0.779 elapsed 204.4min peakvram 12.5GB
+UPDATE 2370/8226 lr 4.18e-05 gnorm 0.966 elapsed 205.3min peakvram 12.5GB
+epoch 0 step 19000/65802 loss 0.3318 sup=2 tok/s 791 vram 12.5GB
+UPDATE 2380/8226 lr 4.17e-05 gnorm 1.088 elapsed 206.1min peakvram 12.5GB
+UPDATE 2390/8226 lr 4.16e-05 gnorm 0.801 elapsed 207.0min peakvram 12.5GB
+UPDATE 2400/8226 lr 4.15e-05 gnorm 1.161 elapsed 207.8min peakvram 12.5GB
+UPDATE 2410/8226 lr 4.15e-05 gnorm 0.747 elapsed 208.7min peakvram 12.5GB
+UPDATE 2420/8226 lr 4.14e-05 gnorm 0.584 elapsed 209.5min peakvram 12.5GB
+UPDATE 2430/8226 lr 4.13e-05 gnorm 0.635 elapsed 210.4min peakvram 12.5GB
+UPDATE 2440/8226 lr 4.12e-05 gnorm 0.544 elapsed 211.2min peakvram 12.5GB
+UPDATE 2450/8226 lr 4.12e-05 gnorm 0.504 elapsed 212.1min peakvram 12.5GB
+UPDATE 2460/8226 lr 4.11e-05 gnorm 0.445 elapsed 213.0min peakvram 12.5GB
+UPDATE 2470/8226 lr 4.10e-05 gnorm 0.618 elapsed 213.8min peakvram 12.5GB
+UPDATE 2480/8226 lr 4.09e-05 gnorm 0.494 elapsed 214.7min peakvram 12.5GB
+UPDATE 2490/8226 lr 4.09e-05 gnorm 0.714 elapsed 215.6min peakvram 12.5GB
+UPDATE 2500/8226 lr 4.08e-05 gnorm 1.029 elapsed 216.4min peakvram 12.5GB
+epoch 0 step 20000/65802 loss 0.3355 sup=2 tok/s 792 vram 12.5GB
+UPDATE 2510/8226 lr 4.07e-05 gnorm 2.172 elapsed 217.3min peakvram 12.5GB
+UPDATE 2520/8226 lr 4.06e-05 gnorm 1.630 elapsed 218.1min peakvram 12.5GB
+UPDATE 2530/8226 lr 4.06e-05 gnorm 0.838 elapsed 219.0min peakvram 12.5GB
+UPDATE 2540/8226 lr 4.05e-05 gnorm 0.702 elapsed 219.9min peakvram 12.5GB
+UPDATE 2550/8226 lr 4.04e-05 gnorm 0.494 elapsed 220.7min peakvram 12.5GB
+UPDATE 2560/8226 lr 4.03e-05 gnorm 1.235 elapsed 221.6min peakvram 12.5GB
+UPDATE 2570/8226 lr 4.02e-05 gnorm 1.015 elapsed 222.5min peakvram 12.5GB
+UPDATE 2580/8226 lr 4.02e-05 gnorm 0.846 elapsed 223.4min peakvram 12.5GB
+UPDATE 2590/8226 lr 4.01e-05 gnorm 1.021 elapsed 224.2min peakvram 12.5GB
+UPDATE 2600/8226 lr 4.00e-05 gnorm 0.541 elapsed 225.0min peakvram 12.5GB
+UPDATE 2610/8226 lr 3.99e-05 gnorm 0.633 elapsed 225.9min peakvram 12.5GB
+UPDATE 2620/8226 lr 3.99e-05 gnorm 0.812 elapsed 226.8min peakvram 12.5GB
+epoch 0 step 21000/65802 loss 0.3388 sup=2 tok/s 791 vram 12.5GB
+UPDATE 2630/8226 lr 3.98e-05 gnorm 0.636 elapsed 227.7min peakvram 12.5GB
+UPDATE 2640/8226 lr 3.97e-05 gnorm 0.867 elapsed 228.6min peakvram 12.5GB
+UPDATE 2650/8226 lr 3.96e-05 gnorm 0.494 elapsed 229.5min peakvram 12.5GB
+UPDATE 2660/8226 lr 3.95e-05 gnorm 0.648 elapsed 230.3min peakvram 12.5GB
+UPDATE 2670/8226 lr 3.95e-05 gnorm 0.553 elapsed 231.1min peakvram 12.5GB
+UPDATE 2680/8226 lr 3.94e-05 gnorm 0.514 elapsed 232.0min peakvram 12.5GB
+UPDATE 2690/8226 lr 3.93e-05 gnorm 0.705 elapsed 232.9min peakvram 12.5GB
+UPDATE 2700/8226 lr 3.92e-05 gnorm 0.628 elapsed 233.7min peakvram 12.5GB
+UPDATE 2710/8226 lr 3.91e-05 gnorm 0.801 elapsed 234.5min peakvram 12.5GB
+UPDATE 2720/8226 lr 3.91e-05 gnorm 0.527 elapsed 235.4min peakvram 12.5GB
+UPDATE 2730/8226 lr 3.90e-05 gnorm 0.587 elapsed 236.2min peakvram 12.5GB
+UPDATE 2740/8226 lr 3.89e-05 gnorm 1.158 elapsed 237.2min peakvram 12.5GB
+UPDATE 2750/8226 lr 3.88e-05 gnorm 0.914 elapsed 238.1min peakvram 12.5GB
+epoch 0 step 22000/65802 loss 0.3359 sup=2 tok/s 792 vram 12.5GB
+UPDATE 2760/8226 lr 3.87e-05 gnorm 0.803 elapsed 239.0min peakvram 12.5GB
+UPDATE 2770/8226 lr 3.86e-05 gnorm 0.844 elapsed 239.8min peakvram 12.5GB
+UPDATE 2780/8226 lr 3.86e-05 gnorm 0.608 elapsed 240.7min peakvram 12.5GB
+UPDATE 2790/8226 lr 3.85e-05 gnorm 0.844 elapsed 241.6min peakvram 12.5GB
+UPDATE 2800/8226 lr 3.84e-05 gnorm 0.710 elapsed 242.4min peakvram 12.5GB
+UPDATE 2810/8226 lr 3.83e-05 gnorm 0.518 elapsed 243.3min peakvram 12.5GB
+UPDATE 2820/8226 lr 3.82e-05 gnorm 0.519 elapsed 244.1min peakvram 12.5GB
+UPDATE 2830/8226 lr 3.81e-05 gnorm 0.555 elapsed 245.0min peakvram 12.5GB
+UPDATE 2840/8226 lr 3.81e-05 gnorm 0.571 elapsed 245.9min peakvram 12.5GB
+UPDATE 2850/8226 lr 3.80e-05 gnorm 0.953 elapsed 246.8min peakvram 12.5GB
+UPDATE 2860/8226 lr 3.79e-05 gnorm 0.734 elapsed 247.6min peakvram 12.5GB
+UPDATE 2870/8226 lr 3.78e-05 gnorm 0.643 elapsed 248.5min peakvram 12.5GB
+epoch 0 step 23000/65802 loss 0.3347 sup=2 tok/s 792 vram 12.5GB
+UPDATE 2880/8226 lr 3.77e-05 gnorm 0.989 elapsed 249.3min peakvram 12.5GB
+UPDATE 2890/8226 lr 3.76e-05 gnorm 0.981 elapsed 250.2min peakvram 12.5GB
+UPDATE 2900/8226 lr 3.76e-05 gnorm 0.494 elapsed 251.0min peakvram 12.5GB
+UPDATE 2910/8226 lr 3.75e-05 gnorm 0.476 elapsed 251.9min peakvram 12.5GB
+UPDATE 2920/8226 lr 3.74e-05 gnorm 0.801 elapsed 252.8min peakvram 12.5GB
+UPDATE 2930/8226 lr 3.73e-05 gnorm 0.679 elapsed 253.6min peakvram 12.5GB
+UPDATE 2940/8226 lr 3.72e-05 gnorm 0.626 elapsed 254.5min peakvram 12.5GB
+UPDATE 2950/8226 lr 3.71e-05 gnorm 0.516 elapsed 255.4min peakvram 12.5GB
+UPDATE 2960/8226 lr 3.70e-05 gnorm 0.520 elapsed 256.3min peakvram 12.5GB
+UPDATE 2970/8226 lr 3.70e-05 gnorm 0.489 elapsed 257.2min peakvram 12.5GB
+UPDATE 2980/8226 lr 3.69e-05 gnorm 0.703 elapsed 258.0min peakvram 12.5GB
+UPDATE 2990/8226 lr 3.68e-05 gnorm 0.573 elapsed 258.9min peakvram 12.5GB
+UPDATE 3000/8226 lr 3.67e-05 gnorm 0.679 elapsed 259.8min peakvram 12.5GB
+epoch 0 step 24000/65802 loss 0.3386 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3010/8226 lr 3.66e-05 gnorm 1.158 elapsed 260.6min peakvram 12.5GB
+UPDATE 3020/8226 lr 3.65e-05 gnorm 0.834 elapsed 261.4min peakvram 12.5GB
+UPDATE 3030/8226 lr 3.64e-05 gnorm 0.676 elapsed 262.2min peakvram 12.5GB
+UPDATE 3040/8226 lr 3.63e-05 gnorm 0.704 elapsed 263.1min peakvram 12.5GB
+UPDATE 3050/8226 lr 3.63e-05 gnorm 0.782 elapsed 264.0min peakvram 12.5GB
+UPDATE 3060/8226 lr 3.62e-05 gnorm 0.751 elapsed 264.8min peakvram 12.5GB
+UPDATE 3070/8226 lr 3.61e-05 gnorm 1.141 elapsed 265.6min peakvram 12.5GB
+UPDATE 3080/8226 lr 3.60e-05 gnorm 0.472 elapsed 266.5min peakvram 12.5GB
+UPDATE 3090/8226 lr 3.59e-05 gnorm 0.795 elapsed 267.3min peakvram 12.5GB
+UPDATE 3100/8226 lr 3.58e-05 gnorm 0.550 elapsed 268.2min peakvram 12.5GB
+UPDATE 3110/8226 lr 3.57e-05 gnorm 0.684 elapsed 269.1min peakvram 12.5GB
+UPDATE 3120/8226 lr 3.56e-05 gnorm 0.527 elapsed 270.0min peakvram 12.5GB
+epoch 0 step 25000/65802 loss 0.3392 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3130/8226 lr 3.55e-05 gnorm 0.951 elapsed 270.8min peakvram 12.5GB
+UPDATE 3140/8226 lr 3.55e-05 gnorm 0.898 elapsed 271.7min peakvram 12.5GB
+UPDATE 3150/8226 lr 3.54e-05 gnorm 0.495 elapsed 272.5min peakvram 12.5GB
+UPDATE 3160/8226 lr 3.53e-05 gnorm 0.508 elapsed 273.4min peakvram 12.5GB
+UPDATE 3170/8226 lr 3.52e-05 gnorm 0.472 elapsed 274.3min peakvram 12.5GB
+UPDATE 3180/8226 lr 3.51e-05 gnorm 0.557 elapsed 275.1min peakvram 12.5GB
+UPDATE 3190/8226 lr 3.50e-05 gnorm 0.460 elapsed 276.0min peakvram 12.5GB
+UPDATE 3200/8226 lr 3.49e-05 gnorm 0.580 elapsed 276.8min peakvram 12.5GB
+UPDATE 3210/8226 lr 3.48e-05 gnorm 0.497 elapsed 277.7min peakvram 12.5GB
+UPDATE 3220/8226 lr 3.47e-05 gnorm 0.689 elapsed 278.5min peakvram 12.5GB
+UPDATE 3230/8226 lr 3.46e-05 gnorm 1.159 elapsed 279.3min peakvram 12.5GB
+UPDATE 3240/8226 lr 3.46e-05 gnorm 2.272 elapsed 280.2min peakvram 12.5GB
+UPDATE 3250/8226 lr 3.45e-05 gnorm 3.513 elapsed 281.1min peakvram 12.5GB
+epoch 0 step 26000/65802 loss 0.3426 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3260/8226 lr 3.44e-05 gnorm 1.911 elapsed 281.9min peakvram 12.5GB
+UPDATE 3270/8226 lr 3.43e-05 gnorm 1.905 elapsed 282.8min peakvram 12.5GB
+UPDATE 3280/8226 lr 3.42e-05 gnorm 0.805 elapsed 283.7min peakvram 12.5GB
+UPDATE 3290/8226 lr 3.41e-05 gnorm 0.896 elapsed 284.5min peakvram 12.5GB
+UPDATE 3300/8226 lr 3.40e-05 gnorm 0.780 elapsed 285.4min peakvram 12.5GB
+UPDATE 3310/8226 lr 3.39e-05 gnorm 0.602 elapsed 286.2min peakvram 12.5GB
+UPDATE 3320/8226 lr 3.38e-05 gnorm 0.785 elapsed 287.1min peakvram 12.5GB
+UPDATE 3330/8226 lr 3.37e-05 gnorm 1.494 elapsed 288.0min peakvram 12.5GB
+UPDATE 3340/8226 lr 3.36e-05 gnorm 1.599 elapsed 288.9min peakvram 12.5GB
+UPDATE 3350/8226 lr 3.35e-05 gnorm 1.881 elapsed 289.7min peakvram 12.5GB
+UPDATE 3360/8226 lr 3.35e-05 gnorm 1.020 elapsed 290.6min peakvram 12.5GB
+UPDATE 3370/8226 lr 3.34e-05 gnorm 0.960 elapsed 291.5min peakvram 12.5GB
+epoch 0 step 27000/65802 loss 0.3311 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3380/8226 lr 3.33e-05 gnorm 1.051 elapsed 292.3min peakvram 12.5GB
+UPDATE 3390/8226 lr 3.32e-05 gnorm 1.067 elapsed 293.2min peakvram 12.5GB
+UPDATE 3400/8226 lr 3.31e-05 gnorm 1.179 elapsed 294.1min peakvram 12.5GB
+UPDATE 3410/8226 lr 3.30e-05 gnorm 0.785 elapsed 294.9min peakvram 12.5GB
+UPDATE 3420/8226 lr 3.29e-05 gnorm 0.650 elapsed 295.8min peakvram 12.5GB
+UPDATE 3430/8226 lr 3.28e-05 gnorm 0.622 elapsed 296.7min peakvram 12.5GB
+UPDATE 3440/8226 lr 3.27e-05 gnorm 0.585 elapsed 297.6min peakvram 12.5GB
+UPDATE 3450/8226 lr 3.26e-05 gnorm 0.931 elapsed 298.4min peakvram 12.5GB
+UPDATE 3460/8226 lr 3.25e-05 gnorm 0.490 elapsed 299.2min peakvram 12.5GB
+UPDATE 3470/8226 lr 3.24e-05 gnorm 0.911 elapsed 300.2min peakvram 12.5GB
+UPDATE 3480/8226 lr 3.23e-05 gnorm 0.661 elapsed 301.0min peakvram 12.5GB
+UPDATE 3490/8226 lr 3.22e-05 gnorm 0.526 elapsed 301.9min peakvram 12.5GB
+UPDATE 3500/8226 lr 3.21e-05 gnorm 0.633 elapsed 302.8min peakvram 12.5GB
+epoch 0 step 28000/65802 loss 0.3306 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3510/8226 lr 3.20e-05 gnorm 1.196 elapsed 303.6min peakvram 12.5GB
+UPDATE 3520/8226 lr 3.20e-05 gnorm 1.982 elapsed 304.5min peakvram 12.5GB
+UPDATE 3530/8226 lr 3.19e-05 gnorm 1.833 elapsed 305.4min peakvram 12.5GB
+UPDATE 3540/8226 lr 3.18e-05 gnorm 1.033 elapsed 306.2min peakvram 12.5GB
+UPDATE 3550/8226 lr 3.17e-05 gnorm 0.719 elapsed 307.1min peakvram 12.5GB
+UPDATE 3560/8226 lr 3.16e-05 gnorm 0.517 elapsed 307.9min peakvram 12.5GB
+UPDATE 3570/8226 lr 3.15e-05 gnorm 0.653 elapsed 308.8min peakvram 12.5GB
+UPDATE 3580/8226 lr 3.14e-05 gnorm 0.687 elapsed 309.6min peakvram 12.5GB
+UPDATE 3590/8226 lr 3.13e-05 gnorm 0.846 elapsed 310.3min peakvram 12.5GB
+UPDATE 3600/8226 lr 3.12e-05 gnorm 1.555 elapsed 311.1min peakvram 12.5GB
+UPDATE 3610/8226 lr 3.11e-05 gnorm 1.475 elapsed 312.0min peakvram 12.5GB
+UPDATE 3620/8226 lr 3.10e-05 gnorm 1.705 elapsed 312.8min peakvram 12.5GB
+epoch 0 step 29000/65802 loss 0.3453 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3630/8226 lr 3.09e-05 gnorm 0.645 elapsed 313.7min peakvram 12.5GB
+UPDATE 3640/8226 lr 3.08e-05 gnorm 0.647 elapsed 314.6min peakvram 12.5GB
+UPDATE 3650/8226 lr 3.07e-05 gnorm 0.704 elapsed 315.4min peakvram 12.5GB
+UPDATE 3660/8226 lr 3.06e-05 gnorm 0.625 elapsed 316.3min peakvram 12.5GB
+UPDATE 3670/8226 lr 3.05e-05 gnorm 0.909 elapsed 317.1min peakvram 12.5GB
+UPDATE 3680/8226 lr 3.04e-05 gnorm 0.894 elapsed 318.0min peakvram 12.5GB
+UPDATE 3690/8226 lr 3.03e-05 gnorm 0.898 elapsed 318.9min peakvram 12.5GB
+UPDATE 3700/8226 lr 3.02e-05 gnorm 0.946 elapsed 319.7min peakvram 12.5GB
+UPDATE 3710/8226 lr 3.01e-05 gnorm 0.728 elapsed 320.6min peakvram 12.5GB
+UPDATE 3720/8226 lr 3.00e-05 gnorm 1.121 elapsed 321.4min peakvram 12.5GB
+UPDATE 3730/8226 lr 2.99e-05 gnorm 1.176 elapsed 322.3min peakvram 12.5GB
+UPDATE 3740/8226 lr 2.99e-05 gnorm 0.699 elapsed 323.2min peakvram 12.5GB
+UPDATE 3750/8226 lr 2.98e-05 gnorm 0.602 elapsed 324.0min peakvram 12.5GB
+epoch 0 step 30000/65802 loss 0.3252 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3760/8226 lr 2.97e-05 gnorm 1.298 elapsed 324.9min peakvram 12.5GB
+UPDATE 3770/8226 lr 2.96e-05 gnorm 1.115 elapsed 325.7min peakvram 12.5GB
+UPDATE 3780/8226 lr 2.95e-05 gnorm 0.912 elapsed 326.6min peakvram 12.5GB
+UPDATE 3790/8226 lr 2.94e-05 gnorm 1.262 elapsed 327.5min peakvram 12.5GB
+UPDATE 3800/8226 lr 2.93e-05 gnorm 1.884 elapsed 328.3min peakvram 12.5GB
+UPDATE 3810/8226 lr 2.92e-05 gnorm 0.694 elapsed 329.2min peakvram 12.5GB
+UPDATE 3820/8226 lr 2.91e-05 gnorm 0.364 elapsed 330.1min peakvram 12.5GB
+UPDATE 3830/8226 lr 2.90e-05 gnorm 0.454 elapsed 330.9min peakvram 12.5GB
+UPDATE 3840/8226 lr 2.89e-05 gnorm 0.556 elapsed 331.7min peakvram 12.5GB
+UPDATE 3850/8226 lr 2.88e-05 gnorm 0.621 elapsed 332.6min peakvram 12.5GB
+UPDATE 3860/8226 lr 2.87e-05 gnorm 0.540 elapsed 333.5min peakvram 12.5GB
+UPDATE 3870/8226 lr 2.86e-05 gnorm 0.483 elapsed 334.3min peakvram 12.5GB
+epoch 0 step 31000/65802 loss 0.3392 sup=2 tok/s 792 vram 12.5GB
+UPDATE 3880/8226 lr 2.85e-05 gnorm 0.733 elapsed 335.2min peakvram 12.5GB
+UPDATE 3890/8226 lr 2.84e-05 gnorm 0.983 elapsed 336.1min peakvram 12.5GB
+UPDATE 3900/8226 lr 2.83e-05 gnorm 1.897 elapsed 336.9min peakvram 12.5GB
+UPDATE 3910/8226 lr 2.82e-05 gnorm 1.083 elapsed 337.8min peakvram 12.5GB
+UPDATE 3920/8226 lr 2.81e-05 gnorm 0.665 elapsed 338.6min peakvram 12.5GB
+UPDATE 3930/8226 lr 2.80e-05 gnorm 0.616 elapsed 339.4min peakvram 12.5GB
+UPDATE 3940/8226 lr 2.79e-05 gnorm 0.989 elapsed 340.3min peakvram 12.5GB
+UPDATE 3950/8226 lr 2.78e-05 gnorm 0.832 elapsed 341.2min peakvram 12.5GB
+UPDATE 3960/8226 lr 2.77e-05 gnorm 0.739 elapsed 342.0min peakvram 12.5GB
+UPDATE 3970/8226 lr 2.76e-05 gnorm 0.675 elapsed 342.9min peakvram 12.5GB
+UPDATE 3980/8226 lr 2.75e-05 gnorm 0.776 elapsed 343.7min peakvram 12.5GB
+UPDATE 3990/8226 lr 2.74e-05 gnorm 0.875 elapsed 344.6min peakvram 12.5GB
+UPDATE 4000/8226 lr 2.73e-05 gnorm 1.100 elapsed 345.5min peakvram 12.5GB
+epoch 0 step 32000/65802 loss 0.3296 sup=2 tok/s 792 vram 12.5GB
+UPDATE 4010/8226 lr 2.72e-05 gnorm 1.723 elapsed 346.3min peakvram 12.5GB
+UPDATE 4020/8226 lr 2.71e-05 gnorm 1.142 elapsed 347.1min peakvram 12.5GB
+UPDATE 4030/8226 lr 2.70e-05 gnorm 1.063 elapsed 347.9min peakvram 12.5GB
+UPDATE 4040/8226 lr 2.69e-05 gnorm 1.002 elapsed 348.8min peakvram 12.5GB
+UPDATE 4050/8226 lr 2.68e-05 gnorm 0.654 elapsed 349.6min peakvram 12.5GB
+UPDATE 4060/8226 lr 2.67e-05 gnorm 0.763 elapsed 350.5min peakvram 12.5GB
+UPDATE 4070/8226 lr 2.66e-05 gnorm 0.564 elapsed 351.3min peakvram 12.5GB
+UPDATE 4080/8226 lr 2.65e-05 gnorm 0.470 elapsed 352.2min peakvram 12.5GB
+UPDATE 4090/8226 lr 2.64e-05 gnorm 0.560 elapsed 353.1min peakvram 12.5GB
+UPDATE 4100/8226 lr 2.63e-05 gnorm 0.645 elapsed 353.9min peakvram 12.5GB
+UPDATE 4110/8226 lr 2.62e-05 gnorm 0.671 elapsed 354.8min peakvram 12.5GB
+UPDATE 4120/8226 lr 2.61e-05 gnorm 0.637 elapsed 355.7min peakvram 12.5GB
+epoch 0 step 33000/65802 loss 0.3349 sup=2 tok/s 792 vram 12.5GB
+UPDATE 4130/8226 lr 2.60e-05 gnorm 0.565 elapsed 356.5min peakvram 12.5GB
+UPDATE 4140/8226 lr 2.59e-05 gnorm 0.575 elapsed 357.4min peakvram 12.5GB
+UPDATE 4150/8226 lr 2.58e-05 gnorm 1.021 elapsed 358.2min peakvram 12.5GB
+UPDATE 4160/8226 lr 2.57e-05 gnorm 1.028 elapsed 359.1min peakvram 12.5GB
+UPDATE 4170/8226 lr 2.56e-05 gnorm 1.209 elapsed 359.9min peakvram 12.5GB
+UPDATE 4180/8226 lr 2.56e-05 gnorm 0.884 elapsed 360.8min peakvram 12.5GB
+UPDATE 4190/8226 lr 2.55e-05 gnorm 0.697 elapsed 361.6min peakvram 12.5GB
+UPDATE 4200/8226 lr 2.54e-05 gnorm 1.092 elapsed 362.5min peakvram 12.5GB
+UPDATE 4210/8226 lr 2.53e-05 gnorm 0.498 elapsed 363.3min peakvram 12.5GB
+UPDATE 4220/8226 lr 2.52e-05 gnorm 0.907 elapsed 364.2min peakvram 12.5GB
+UPDATE 4230/8226 lr 2.51e-05 gnorm 0.611 elapsed 365.1min peakvram 12.5GB
+UPDATE 4240/8226 lr 2.50e-05 gnorm 0.658 elapsed 365.9min peakvram 12.5GB
+UPDATE 4250/8226 lr 2.49e-05 gnorm 1.377 elapsed 366.8min peakvram 12.5GB
+epoch 0 step 34000/65802 loss 0.3300 sup=2 tok/s 791 vram 12.5GB
+UPDATE 4260/8226 lr 2.48e-05 gnorm 1.483 elapsed 367.6min peakvram 12.5GB
+UPDATE 4270/8226 lr 2.47e-05 gnorm 0.798 elapsed 368.5min peakvram 12.5GB
+UPDATE 4280/8226 lr 2.46e-05 gnorm 1.000 elapsed 369.3min peakvram 12.5GB
+UPDATE 4290/8226 lr 2.45e-05 gnorm 0.782 elapsed 370.2min peakvram 12.5GB
+UPDATE 4300/8226 lr 2.44e-05 gnorm 0.958 elapsed 371.0min peakvram 12.5GB
+UPDATE 4310/8226 lr 2.43e-05 gnorm 1.597 elapsed 371.8min peakvram 12.5GB
+UPDATE 4320/8226 lr 2.42e-05 gnorm 0.487 elapsed 372.7min peakvram 12.5GB
+UPDATE 4330/8226 lr 2.41e-05 gnorm 0.909 elapsed 373.6min peakvram 12.5GB
+UPDATE 4340/8226 lr 2.40e-05 gnorm 0.540 elapsed 374.4min peakvram 12.5GB
+UPDATE 4350/8226 lr 2.39e-05 gnorm 0.432 elapsed 375.2min peakvram 12.5GB
+UPDATE 4360/8226 lr 2.38e-05 gnorm 0.582 elapsed 376.1min peakvram 12.5GB
+UPDATE 4370/8226 lr 2.37e-05 gnorm 0.672 elapsed 377.0min peakvram 12.5GB
+epoch 0 step 35000/65802 loss 0.3344 sup=2 tok/s 791 vram 12.5GB
+UPDATE 4380/8226 lr 2.36e-05 gnorm 1.039 elapsed 377.8min peakvram 12.5GB
+UPDATE 4390/8226 lr 2.35e-05 gnorm 0.432 elapsed 378.7min peakvram 12.5GB
+UPDATE 4400/8226 lr 2.34e-05 gnorm 1.112 elapsed 379.6min peakvram 12.5GB
+UPDATE 4410/8226 lr 2.33e-05 gnorm 0.457 elapsed 380.5min peakvram 12.5GB
+UPDATE 4420/8226 lr 2.32e-05 gnorm 0.627 elapsed 381.3min peakvram 12.5GB
+UPDATE 4430/8226 lr 2.31e-05 gnorm 0.507 elapsed 382.1min peakvram 12.5GB
+UPDATE 4440/8226 lr 2.30e-05 gnorm 0.618 elapsed 383.0min peakvram 12.5GB
+UPDATE 4450/8226 lr 2.29e-05 gnorm 0.717 elapsed 383.8min peakvram 12.5GB
+UPDATE 4460/8226 lr 2.28e-05 gnorm 0.600 elapsed 384.7min peakvram 12.5GB
+UPDATE 4470/8226 lr 2.27e-05 gnorm 0.536 elapsed 385.5min peakvram 12.5GB
+UPDATE 4480/8226 lr 2.26e-05 gnorm 0.793 elapsed 386.4min peakvram 12.5GB
+UPDATE 4490/8226 lr 2.25e-05 gnorm 0.393 elapsed 387.2min peakvram 12.5GB
+UPDATE 4500/8226 lr 2.24e-05 gnorm 0.513 elapsed 388.1min peakvram 12.5GB
+epoch 0 step 36000/65802 loss 0.3328 sup=2 tok/s 791 vram 12.5GB
+UPDATE 4510/8226 lr 2.23e-05 gnorm 0.654 elapsed 388.9min peakvram 12.5GB
+UPDATE 4520/8226 lr 2.22e-05 gnorm 0.725 elapsed 389.8min peakvram 12.5GB
+UPDATE 4530/8226 lr 2.21e-05 gnorm 1.285 elapsed 390.6min peakvram 12.5GB
+UPDATE 4540/8226 lr 2.20e-05 gnorm 0.689 elapsed 391.5min peakvram 12.5GB
+UPDATE 4550/8226 lr 2.19e-05 gnorm 0.667 elapsed 392.4min peakvram 12.5GB
+UPDATE 4560/8226 lr 2.18e-05 gnorm 0.516 elapsed 393.3min peakvram 12.5GB
+UPDATE 4570/8226 lr 2.17e-05 gnorm 0.904 elapsed 394.2min peakvram 12.5GB
+UPDATE 4580/8226 lr 2.16e-05 gnorm 0.530 elapsed 395.0min peakvram 12.5GB
+UPDATE 4590/8226 lr 2.15e-05 gnorm 1.247 elapsed 395.9min peakvram 12.5GB
+UPDATE 4600/8226 lr 2.14e-05 gnorm 0.521 elapsed 396.7min peakvram 12.5GB
+UPDATE 4610/8226 lr 2.13e-05 gnorm 0.615 elapsed 397.6min peakvram 12.5GB
+UPDATE 4620/8226 lr 2.12e-05 gnorm 0.768 elapsed 398.5min peakvram 12.5GB
+epoch 0 step 37000/65802 loss 0.3340 sup=2 tok/s 791 vram 12.5GB
+UPDATE 4630/8226 lr 2.11e-05 gnorm 0.868 elapsed 399.3min peakvram 12.5GB
+UPDATE 4640/8226 lr 2.10e-05 gnorm 1.180 elapsed 400.2min peakvram 12.5GB
+UPDATE 4650/8226 lr 2.09e-05 gnorm 1.544 elapsed 401.0min peakvram 12.5GB
+UPDATE 4660/8226 lr 2.08e-05 gnorm 1.131 elapsed 401.9min peakvram 12.5GB
+UPDATE 4670/8226 lr 2.07e-05 gnorm 0.621 elapsed 402.7min peakvram 12.5GB
+UPDATE 4680/8226 lr 2.07e-05 gnorm 0.521 elapsed 403.6min peakvram 12.5GB
+UPDATE 4690/8226 lr 2.06e-05 gnorm 1.611 elapsed 404.4min peakvram 12.5GB
+UPDATE 4700/8226 lr 2.05e-05 gnorm 0.614 elapsed 405.3min peakvram 12.5GB
+UPDATE 4710/8226 lr 2.04e-05 gnorm 0.689 elapsed 406.2min peakvram 12.5GB
+UPDATE 4720/8226 lr 2.03e-05 gnorm 0.642 elapsed 407.0min peakvram 12.5GB
+UPDATE 4730/8226 lr 2.02e-05 gnorm 0.478 elapsed 407.9min peakvram 12.5GB
+UPDATE 4740/8226 lr 2.01e-05 gnorm 0.492 elapsed 408.8min peakvram 12.5GB
+UPDATE 4750/8226 lr 2.00e-05 gnorm 0.463 elapsed 409.7min peakvram 12.5GB
+epoch 0 step 38000/65802 loss 0.3331 sup=2 tok/s 791 vram 12.5GB
+UPDATE 4760/8226 lr 1.99e-05 gnorm 0.706 elapsed 410.5min peakvram 12.5GB
+UPDATE 4770/8226 lr 1.98e-05 gnorm 0.735 elapsed 411.4min peakvram 12.5GB
+UPDATE 4780/8226 lr 1.97e-05 gnorm 0.979 elapsed 412.3min peakvram 12.5GB
+UPDATE 4790/8226 lr 1.96e-05 gnorm 1.391 elapsed 413.1min peakvram 12.5GB
+UPDATE 4800/8226 lr 1.95e-05 gnorm 1.226 elapsed 414.0min peakvram 12.5GB
+UPDATE 4810/8226 lr 1.94e-05 gnorm 2.985 elapsed 414.9min peakvram 12.5GB
+UPDATE 4820/8226 lr 1.93e-05 gnorm 1.129 elapsed 415.8min peakvram 12.5GB
+UPDATE 4830/8226 lr 1.92e-05 gnorm 0.584 elapsed 416.6min peakvram 12.5GB
+UPDATE 4840/8226 lr 1.91e-05 gnorm 0.535 elapsed 417.6min peakvram 12.5GB
+UPDATE 4850/8226 lr 1.90e-05 gnorm 0.634 elapsed 418.5min peakvram 12.5GB
+UPDATE 4860/8226 lr 1.89e-05 gnorm 0.693 elapsed 419.4min peakvram 12.5GB
+UPDATE 4870/8226 lr 1.88e-05 gnorm 1.078 elapsed 420.2min peakvram 12.5GB
+epoch 0 step 39000/65802 loss 0.3360 sup=2 tok/s 792 vram 12.5GB
+UPDATE 4880/8226 lr 1.87e-05 gnorm 0.727 elapsed 421.1min peakvram 12.5GB
+UPDATE 4890/8226 lr 1.86e-05 gnorm 0.714 elapsed 422.0min peakvram 12.5GB
+UPDATE 4900/8226 lr 1.85e-05 gnorm 0.423 elapsed 422.8min peakvram 12.5GB
+UPDATE 4910/8226 lr 1.84e-05 gnorm 0.404 elapsed 423.7min peakvram 12.5GB
+UPDATE 4920/8226 lr 1.83e-05 gnorm 0.427 elapsed 424.6min peakvram 12.5GB
+UPDATE 4930/8226 lr 1.83e-05 gnorm 0.646 elapsed 425.4min peakvram 12.5GB
+UPDATE 4940/8226 lr 1.82e-05 gnorm 0.518 elapsed 426.3min peakvram 12.5GB
+UPDATE 4950/8226 lr 1.81e-05 gnorm 1.151 elapsed 427.1min peakvram 12.5GB
+UPDATE 4960/8226 lr 1.80e-05 gnorm 0.561 elapsed 427.9min peakvram 12.5GB
+UPDATE 4970/8226 lr 1.79e-05 gnorm 0.746 elapsed 428.7min peakvram 12.5GB
+UPDATE 4980/8226 lr 1.78e-05 gnorm 0.629 elapsed 429.6min peakvram 12.5GB
+UPDATE 4990/8226 lr 1.77e-05 gnorm 0.649 elapsed 430.4min peakvram 12.5GB
+UPDATE 5000/8226 lr 1.76e-05 gnorm 0.972 elapsed 431.2min peakvram 12.5GB
+epoch 0 step 40000/65802 loss 0.3325 sup=2 tok/s 791 vram 12.5GB
+UPDATE 5010/8226 lr 1.75e-05 gnorm 1.181 elapsed 432.2min peakvram 12.5GB
+UPDATE 5020/8226 lr 1.74e-05 gnorm 0.466 elapsed 433.0min peakvram 12.5GB
+UPDATE 5030/8226 lr 1.73e-05 gnorm 0.741 elapsed 433.9min peakvram 12.5GB
+UPDATE 5040/8226 lr 1.72e-05 gnorm 0.560 elapsed 434.8min peakvram 12.5GB
+UPDATE 5050/8226 lr 1.71e-05 gnorm 0.522 elapsed 435.6min peakvram 12.5GB
+UPDATE 5060/8226 lr 1.70e-05 gnorm 0.657 elapsed 436.5min peakvram 12.5GB
+UPDATE 5070/8226 lr 1.69e-05 gnorm 0.528 elapsed 437.3min peakvram 12.5GB
+UPDATE 5080/8226 lr 1.68e-05 gnorm 0.597 elapsed 438.2min peakvram 12.5GB
+UPDATE 5090/8226 lr 1.68e-05 gnorm 0.586 elapsed 439.1min peakvram 12.5GB
+UPDATE 5100/8226 lr 1.67e-05 gnorm 0.631 elapsed 440.0min peakvram 12.5GB
+UPDATE 5110/8226 lr 1.66e-05 gnorm 0.741 elapsed 440.9min peakvram 12.5GB
+UPDATE 5120/8226 lr 1.65e-05 gnorm 0.584 elapsed 441.7min peakvram 12.5GB
+epoch 0 step 41000/65802 loss 0.3330 sup=2 tok/s 792 vram 12.5GB
+UPDATE 5130/8226 lr 1.64e-05 gnorm 0.514 elapsed 442.5min peakvram 12.5GB
+UPDATE 5140/8226 lr 1.63e-05 gnorm 0.645 elapsed 443.4min peakvram 12.5GB
+UPDATE 5150/8226 lr 1.62e-05 gnorm 0.847 elapsed 444.3min peakvram 12.5GB
+UPDATE 5160/8226 lr 1.61e-05 gnorm 0.693 elapsed 445.2min peakvram 12.5GB
+UPDATE 5170/8226 lr 1.60e-05 gnorm 1.032 elapsed 446.0min peakvram 12.5GB
+UPDATE 5180/8226 lr 1.59e-05 gnorm 0.512 elapsed 446.9min peakvram 12.5GB
+UPDATE 5190/8226 lr 1.58e-05 gnorm 0.524 elapsed 447.7min peakvram 12.5GB
+UPDATE 5200/8226 lr 1.57e-05 gnorm 0.700 elapsed 448.6min peakvram 12.5GB
+UPDATE 5210/8226 lr 1.56e-05 gnorm 0.493 elapsed 449.5min peakvram 12.5GB
+UPDATE 5220/8226 lr 1.56e-05 gnorm 0.435 elapsed 450.4min peakvram 12.5GB
+UPDATE 5230/8226 lr 1.55e-05 gnorm 0.525 elapsed 451.2min peakvram 12.5GB
+UPDATE 5240/8226 lr 1.54e-05 gnorm 0.450 elapsed 452.0min peakvram 12.5GB
+UPDATE 5250/8226 lr 1.53e-05 gnorm 0.477 elapsed 452.9min peakvram 12.5GB
+epoch 0 step 42000/65802 loss 0.3345 sup=2 tok/s 792 vram 12.5GB
+UPDATE 5260/8226 lr 1.52e-05 gnorm 0.606 elapsed 453.7min peakvram 12.5GB
+UPDATE 5270/8226 lr 1.51e-05 gnorm 0.558 elapsed 454.6min peakvram 12.5GB
+UPDATE 5280/8226 lr 1.50e-05 gnorm 0.536 elapsed 455.5min peakvram 12.5GB
+UPDATE 5290/8226 lr 1.49e-05 gnorm 0.672 elapsed 456.4min peakvram 12.5GB
+UPDATE 5300/8226 lr 1.48e-05 gnorm 0.471 elapsed 457.3min peakvram 12.5GB
+UPDATE 5310/8226 lr 1.47e-05 gnorm 0.710 elapsed 458.1min peakvram 12.5GB
+UPDATE 5320/8226 lr 1.47e-05 gnorm 1.099 elapsed 459.0min peakvram 12.5GB
+UPDATE 5330/8226 lr 1.46e-05 gnorm 0.784 elapsed 459.9min peakvram 12.5GB
+UPDATE 5340/8226 lr 1.45e-05 gnorm 0.600 elapsed 460.7min peakvram 12.5GB
+UPDATE 5350/8226 lr 1.44e-05 gnorm 0.567 elapsed 461.6min peakvram 12.5GB
+UPDATE 5360/8226 lr 1.43e-05 gnorm 0.998 elapsed 462.4min peakvram 12.5GB
+UPDATE 5370/8226 lr 1.42e-05 gnorm 0.903 elapsed 463.3min peakvram 12.5GB
+epoch 0 step 43000/65802 loss 0.3261 sup=2 tok/s 792 vram 12.5GB
+UPDATE 5380/8226 lr 1.41e-05 gnorm 0.684 elapsed 464.2min peakvram 12.5GB
+UPDATE 5390/8226 lr 1.40e-05 gnorm 0.986 elapsed 464.9min peakvram 12.5GB
+UPDATE 5400/8226 lr 1.39e-05 gnorm 0.678 elapsed 465.8min peakvram 12.5GB
+UPDATE 5410/8226 lr 1.39e-05 gnorm 1.127 elapsed 466.6min peakvram 12.5GB
+UPDATE 5420/8226 lr 1.38e-05 gnorm 1.203 elapsed 467.5min peakvram 12.5GB
+UPDATE 5430/8226 lr 1.37e-05 gnorm 0.709 elapsed 468.3min peakvram 12.5GB
+UPDATE 5440/8226 lr 1.36e-05 gnorm 0.595 elapsed 469.1min peakvram 12.5GB
+UPDATE 5450/8226 lr 1.35e-05 gnorm 0.891 elapsed 470.0min peakvram 12.5GB
+UPDATE 5460/8226 lr 1.34e-05 gnorm 0.888 elapsed 470.9min peakvram 12.5GB
+UPDATE 5470/8226 lr 1.33e-05 gnorm 0.666 elapsed 471.8min peakvram 12.5GB
+UPDATE 5480/8226 lr 1.32e-05 gnorm 1.801 elapsed 472.6min peakvram 12.5GB
+UPDATE 5490/8226 lr 1.32e-05 gnorm 0.678 elapsed 473.5min peakvram 12.5GB
+UPDATE 5500/8226 lr 1.31e-05 gnorm 1.017 elapsed 474.3min peakvram 12.5GB
+epoch 0 step 44000/65802 loss 0.3248 sup=2 tok/s 792 vram 12.5GB
+UPDATE 5510/8226 lr 1.30e-05 gnorm 1.360 elapsed 475.2min peakvram 12.5GB
+UPDATE 5520/8226 lr 1.29e-05 gnorm 1.127 elapsed 476.1min peakvram 12.5GB
+UPDATE 5530/8226 lr 1.28e-05 gnorm 0.641 elapsed 476.9min peakvram 12.5GB
+UPDATE 5540/8226 lr 1.27e-05 gnorm 0.685 elapsed 477.8min peakvram 12.5GB
+UPDATE 5550/8226 lr 1.26e-05 gnorm 0.848 elapsed 478.6min peakvram 12.5GB
+UPDATE 5560/8226 lr 1.26e-05 gnorm 1.107 elapsed 479.5min peakvram 12.5GB
+UPDATE 5570/8226 lr 1.25e-05 gnorm 0.940 elapsed 480.4min peakvram 12.5GB
+UPDATE 5580/8226 lr 1.24e-05 gnorm 0.655 elapsed 481.2min peakvram 12.5GB
+UPDATE 5590/8226 lr 1.23e-05 gnorm 0.774 elapsed 482.0min peakvram 12.5GB
+UPDATE 5600/8226 lr 1.22e-05 gnorm 0.483 elapsed 482.9min peakvram 12.5GB
+UPDATE 5610/8226 lr 1.21e-05 gnorm 0.533 elapsed 483.8min peakvram 12.5GB
+UPDATE 5620/8226 lr 1.20e-05 gnorm 1.227 elapsed 484.7min peakvram 12.5GB
+epoch 0 step 45000/65802 loss 0.3360 sup=2 tok/s 792 vram 12.5GB
+UPDATE 5630/8226 lr 1.20e-05 gnorm 0.672 elapsed 485.6min peakvram 12.5GB
+UPDATE 5640/8226 lr 1.19e-05 gnorm 0.701 elapsed 486.5min peakvram 12.5GB
+UPDATE 5650/8226 lr 1.18e-05 gnorm 0.724 elapsed 487.3min peakvram 12.5GB
+UPDATE 5660/8226 lr 1.17e-05 gnorm 1.037 elapsed 488.2min peakvram 12.5GB
+UPDATE 5670/8226 lr 1.16e-05 gnorm 0.532 elapsed 489.1min peakvram 12.5GB
+UPDATE 5680/8226 lr 1.15e-05 gnorm 0.998 elapsed 490.0min peakvram 12.5GB
+UPDATE 5690/8226 lr 1.15e-05 gnorm 0.685 elapsed 490.8min peakvram 12.5GB
+UPDATE 5700/8226 lr 1.14e-05 gnorm 0.768 elapsed 491.7min peakvram 12.5GB
+UPDATE 5710/8226 lr 1.13e-05 gnorm 0.868 elapsed 492.5min peakvram 12.5GB
+UPDATE 5720/8226 lr 1.12e-05 gnorm 0.527 elapsed 493.4min peakvram 12.5GB
+UPDATE 5730/8226 lr 1.11e-05 gnorm 1.014 elapsed 494.3min peakvram 12.5GB
+UPDATE 5740/8226 lr 1.10e-05 gnorm 0.734 elapsed 495.3min peakvram 12.5GB
+UPDATE 5750/8226 lr 1.10e-05 gnorm 1.031 elapsed 496.1min peakvram 12.5GB
+epoch 0 step 46000/65802 loss 0.3292 sup=2 tok/s 792 vram 12.5GB
+UPDATE 5760/8226 lr 1.09e-05 gnorm 0.687 elapsed 497.0min peakvram 12.5GB
+UPDATE 5770/8226 lr 1.08e-05 gnorm 0.745 elapsed 497.9min peakvram 12.5GB
+UPDATE 5780/8226 lr 1.07e-05 gnorm 0.762 elapsed 498.7min peakvram 12.5GB
+UPDATE 5790/8226 lr 1.06e-05 gnorm 0.967 elapsed 499.5min peakvram 12.5GB
+UPDATE 5800/8226 lr 1.06e-05 gnorm 0.844 elapsed 500.4min peakvram 12.5GB
+UPDATE 5810/8226 lr 1.05e-05 gnorm 0.768 elapsed 501.3min peakvram 12.5GB
+UPDATE 5820/8226 lr 1.04e-05 gnorm 1.099 elapsed 502.2min peakvram 12.5GB
+UPDATE 5830/8226 lr 1.03e-05 gnorm 0.689 elapsed 503.0min peakvram 12.5GB
+UPDATE 5840/8226 lr 1.02e-05 gnorm 1.347 elapsed 503.9min peakvram 12.5GB
+UPDATE 5850/8226 lr 1.02e-05 gnorm 0.697 elapsed 504.8min peakvram 12.5GB
+UPDATE 5860/8226 lr 1.01e-05 gnorm 0.853 elapsed 505.6min peakvram 12.5GB
+UPDATE 5870/8226 lr 1.00e-05 gnorm 0.642 elapsed 506.4min peakvram 12.5GB
+epoch 0 step 47000/65802 loss 0.3296 sup=2 tok/s 792 vram 12.5GB
+UPDATE 5880/8226 lr 9.93e-06 gnorm 0.570 elapsed 507.3min peakvram 12.5GB
+UPDATE 5890/8226 lr 9.85e-06 gnorm 0.531 elapsed 508.2min peakvram 12.5GB
+UPDATE 5900/8226 lr 9.77e-06 gnorm 0.688 elapsed 509.1min peakvram 12.5GB
+UPDATE 5910/8226 lr 9.69e-06 gnorm 0.512 elapsed 510.0min peakvram 12.5GB
+UPDATE 5920/8226 lr 9.61e-06 gnorm 0.743 elapsed 510.9min peakvram 12.5GB
+UPDATE 5930/8226 lr 9.54e-06 gnorm 0.835 elapsed 511.7min peakvram 12.5GB
+UPDATE 5940/8226 lr 9.46e-06 gnorm 0.962 elapsed 512.6min peakvram 12.5GB
+UPDATE 5950/8226 lr 9.38e-06 gnorm 1.784 elapsed 513.5min peakvram 12.5GB
+UPDATE 5960/8226 lr 9.31e-06 gnorm 0.881 elapsed 514.3min peakvram 12.5GB
+UPDATE 5970/8226 lr 9.23e-06 gnorm 1.145 elapsed 515.2min peakvram 12.5GB
+UPDATE 5980/8226 lr 9.15e-06 gnorm 0.665 elapsed 516.1min peakvram 12.5GB
+UPDATE 5990/8226 lr 9.08e-06 gnorm 0.936 elapsed 517.0min peakvram 12.5GB
+UPDATE 6000/8226 lr 9.00e-06 gnorm 1.028 elapsed 517.8min peakvram 12.5GB
+epoch 0 step 48000/65802 loss 0.3290 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6010/8226 lr 8.93e-06 gnorm 1.348 elapsed 518.7min peakvram 12.5GB
+UPDATE 6020/8226 lr 8.85e-06 gnorm 1.503 elapsed 519.5min peakvram 12.5GB
+UPDATE 6030/8226 lr 8.78e-06 gnorm 0.688 elapsed 520.4min peakvram 12.5GB
+UPDATE 6040/8226 lr 8.70e-06 gnorm 1.066 elapsed 521.2min peakvram 12.5GB
+UPDATE 6050/8226 lr 8.63e-06 gnorm 0.738 elapsed 522.0min peakvram 12.5GB
+UPDATE 6060/8226 lr 8.55e-06 gnorm 0.583 elapsed 522.9min peakvram 12.5GB
+UPDATE 6070/8226 lr 8.48e-06 gnorm 0.667 elapsed 523.7min peakvram 12.5GB
+UPDATE 6080/8226 lr 8.40e-06 gnorm 0.890 elapsed 524.6min peakvram 12.5GB
+UPDATE 6090/8226 lr 8.33e-06 gnorm 0.635 elapsed 525.4min peakvram 12.5GB
+UPDATE 6100/8226 lr 8.26e-06 gnorm 0.670 elapsed 526.3min peakvram 12.5GB
+UPDATE 6110/8226 lr 8.18e-06 gnorm 0.993 elapsed 527.1min peakvram 12.5GB
+UPDATE 6120/8226 lr 8.11e-06 gnorm 1.422 elapsed 528.0min peakvram 12.5GB
+epoch 0 step 49000/65802 loss 0.3236 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6130/8226 lr 8.04e-06 gnorm 1.077 elapsed 528.8min peakvram 12.5GB
+UPDATE 6140/8226 lr 7.97e-06 gnorm 0.656 elapsed 529.7min peakvram 12.5GB
+UPDATE 6150/8226 lr 7.89e-06 gnorm 1.740 elapsed 530.6min peakvram 12.5GB
+UPDATE 6160/8226 lr 7.82e-06 gnorm 0.519 elapsed 531.5min peakvram 12.5GB
+UPDATE 6170/8226 lr 7.75e-06 gnorm 1.860 elapsed 532.3min peakvram 12.5GB
+UPDATE 6180/8226 lr 7.68e-06 gnorm 0.800 elapsed 533.2min peakvram 12.5GB
+UPDATE 6190/8226 lr 7.61e-06 gnorm 0.727 elapsed 534.1min peakvram 12.5GB
+UPDATE 6200/8226 lr 7.54e-06 gnorm 0.810 elapsed 534.9min peakvram 12.5GB
+UPDATE 6210/8226 lr 7.47e-06 gnorm 0.541 elapsed 535.8min peakvram 12.5GB
+UPDATE 6220/8226 lr 7.40e-06 gnorm 0.937 elapsed 536.7min peakvram 12.5GB
+UPDATE 6230/8226 lr 7.33e-06 gnorm 0.691 elapsed 537.6min peakvram 12.5GB
+UPDATE 6240/8226 lr 7.26e-06 gnorm 0.702 elapsed 538.4min peakvram 12.5GB
+UPDATE 6250/8226 lr 7.19e-06 gnorm 0.705 elapsed 539.2min peakvram 12.5GB
+epoch 0 step 50000/65802 loss 0.3298 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6260/8226 lr 7.12e-06 gnorm 0.802 elapsed 540.1min peakvram 12.5GB
+UPDATE 6270/8226 lr 7.05e-06 gnorm 0.780 elapsed 541.0min peakvram 12.5GB
+UPDATE 6280/8226 lr 6.98e-06 gnorm 1.196 elapsed 541.9min peakvram 12.5GB
+UPDATE 6290/8226 lr 6.92e-06 gnorm 0.660 elapsed 542.8min peakvram 12.5GB
+UPDATE 6300/8226 lr 6.85e-06 gnorm 1.273 elapsed 543.7min peakvram 12.5GB
+UPDATE 6310/8226 lr 6.78e-06 gnorm 1.063 elapsed 544.5min peakvram 12.5GB
+UPDATE 6320/8226 lr 6.71e-06 gnorm 0.887 elapsed 545.4min peakvram 12.5GB
+UPDATE 6330/8226 lr 6.65e-06 gnorm 0.799 elapsed 546.3min peakvram 12.5GB
+UPDATE 6340/8226 lr 6.58e-06 gnorm 1.243 elapsed 547.1min peakvram 12.5GB
+UPDATE 6350/8226 lr 6.51e-06 gnorm 0.828 elapsed 548.0min peakvram 12.5GB
+UPDATE 6360/8226 lr 6.45e-06 gnorm 0.969 elapsed 548.7min peakvram 12.5GB
+UPDATE 6370/8226 lr 6.38e-06 gnorm 0.927 elapsed 549.6min peakvram 12.5GB
+epoch 0 step 51000/65802 loss 0.3254 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6380/8226 lr 6.32e-06 gnorm 0.820 elapsed 550.4min peakvram 12.5GB
+UPDATE 6390/8226 lr 6.25e-06 gnorm 0.686 elapsed 551.3min peakvram 12.5GB
+UPDATE 6400/8226 lr 6.19e-06 gnorm 0.843 elapsed 552.1min peakvram 12.5GB
+UPDATE 6410/8226 lr 6.12e-06 gnorm 0.671 elapsed 553.0min peakvram 12.5GB
+UPDATE 6420/8226 lr 6.06e-06 gnorm 0.717 elapsed 553.9min peakvram 12.5GB
+UPDATE 6430/8226 lr 5.99e-06 gnorm 0.918 elapsed 554.8min peakvram 12.5GB
+UPDATE 6440/8226 lr 5.93e-06 gnorm 0.774 elapsed 555.7min peakvram 12.5GB
+UPDATE 6450/8226 lr 5.87e-06 gnorm 0.607 elapsed 556.5min peakvram 12.5GB
+UPDATE 6460/8226 lr 5.80e-06 gnorm 0.510 elapsed 557.4min peakvram 12.5GB
+UPDATE 6470/8226 lr 5.74e-06 gnorm 0.673 elapsed 558.3min peakvram 12.5GB
+UPDATE 6480/8226 lr 5.68e-06 gnorm 1.946 elapsed 559.1min peakvram 12.5GB
+UPDATE 6490/8226 lr 5.61e-06 gnorm 1.252 elapsed 560.0min peakvram 12.5GB
+UPDATE 6500/8226 lr 5.55e-06 gnorm 1.160 elapsed 560.8min peakvram 12.5GB
+epoch 0 step 52000/65802 loss 0.3249 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6510/8226 lr 5.49e-06 gnorm 0.977 elapsed 561.7min peakvram 12.5GB
+UPDATE 6520/8226 lr 5.43e-06 gnorm 0.816 elapsed 562.6min peakvram 12.5GB
+UPDATE 6530/8226 lr 5.37e-06 gnorm 0.577 elapsed 563.5min peakvram 12.5GB
+UPDATE 6540/8226 lr 5.31e-06 gnorm 0.784 elapsed 564.3min peakvram 12.5GB
+UPDATE 6550/8226 lr 5.25e-06 gnorm 0.947 elapsed 565.2min peakvram 12.5GB
+UPDATE 6560/8226 lr 5.19e-06 gnorm 0.697 elapsed 566.0min peakvram 12.5GB
+UPDATE 6570/8226 lr 5.13e-06 gnorm 0.569 elapsed 566.9min peakvram 12.5GB
+UPDATE 6580/8226 lr 5.07e-06 gnorm 0.864 elapsed 567.8min peakvram 12.5GB
+UPDATE 6590/8226 lr 5.01e-06 gnorm 1.038 elapsed 568.6min peakvram 12.5GB
+UPDATE 6600/8226 lr 4.95e-06 gnorm 0.828 elapsed 569.5min peakvram 12.5GB
+UPDATE 6610/8226 lr 4.89e-06 gnorm 0.956 elapsed 570.3min peakvram 12.5GB
+UPDATE 6620/8226 lr 4.83e-06 gnorm 1.040 elapsed 571.2min peakvram 12.5GB
+epoch 0 step 53000/65802 loss 0.3242 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6630/8226 lr 4.77e-06 gnorm 0.791 elapsed 572.1min peakvram 12.5GB
+UPDATE 6640/8226 lr 4.72e-06 gnorm 1.015 elapsed 573.0min peakvram 12.5GB
+UPDATE 6650/8226 lr 4.66e-06 gnorm 0.777 elapsed 573.8min peakvram 12.5GB
+UPDATE 6660/8226 lr 4.60e-06 gnorm 1.414 elapsed 574.7min peakvram 12.5GB
+UPDATE 6670/8226 lr 4.55e-06 gnorm 0.831 elapsed 575.6min peakvram 12.5GB
+UPDATE 6680/8226 lr 4.49e-06 gnorm 0.671 elapsed 576.5min peakvram 12.5GB
+UPDATE 6690/8226 lr 4.43e-06 gnorm 0.578 elapsed 577.3min peakvram 12.5GB
+UPDATE 6700/8226 lr 4.38e-06 gnorm 0.835 elapsed 578.1min peakvram 12.5GB
+UPDATE 6710/8226 lr 4.32e-06 gnorm 0.588 elapsed 579.0min peakvram 12.5GB
+UPDATE 6720/8226 lr 4.27e-06 gnorm 0.875 elapsed 579.9min peakvram 12.5GB
+UPDATE 6730/8226 lr 4.21e-06 gnorm 1.046 elapsed 580.8min peakvram 12.5GB
+UPDATE 6740/8226 lr 4.16e-06 gnorm 0.777 elapsed 581.6min peakvram 12.5GB
+UPDATE 6750/8226 lr 4.10e-06 gnorm 0.745 elapsed 582.4min peakvram 12.5GB
+epoch 0 step 54000/65802 loss 0.3261 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6760/8226 lr 4.05e-06 gnorm 0.685 elapsed 583.3min peakvram 12.5GB
+UPDATE 6770/8226 lr 4.00e-06 gnorm 1.050 elapsed 584.1min peakvram 12.5GB
+UPDATE 6780/8226 lr 3.94e-06 gnorm 0.711 elapsed 585.1min peakvram 12.5GB
+UPDATE 6790/8226 lr 3.89e-06 gnorm 1.262 elapsed 585.9min peakvram 12.5GB
+UPDATE 6800/8226 lr 3.84e-06 gnorm 0.597 elapsed 586.9min peakvram 12.5GB
+UPDATE 6810/8226 lr 3.78e-06 gnorm 0.554 elapsed 587.8min peakvram 12.5GB
+UPDATE 6820/8226 lr 3.73e-06 gnorm 0.972 elapsed 588.7min peakvram 12.5GB
+UPDATE 6830/8226 lr 3.68e-06 gnorm 1.075 elapsed 589.5min peakvram 12.5GB
+UPDATE 6840/8226 lr 3.63e-06 gnorm 1.455 elapsed 590.3min peakvram 12.5GB
+UPDATE 6850/8226 lr 3.58e-06 gnorm 0.851 elapsed 591.2min peakvram 12.5GB
+UPDATE 6860/8226 lr 3.53e-06 gnorm 1.128 elapsed 592.0min peakvram 12.5GB
+UPDATE 6870/8226 lr 3.48e-06 gnorm 0.916 elapsed 592.9min peakvram 12.5GB
+epoch 0 step 55000/65802 loss 0.3281 sup=2 tok/s 793 vram 12.5GB
+UPDATE 6880/8226 lr 3.43e-06 gnorm 0.648 elapsed 593.7min peakvram 12.5GB
+UPDATE 6890/8226 lr 3.38e-06 gnorm 1.130 elapsed 594.6min peakvram 12.5GB
+UPDATE 6900/8226 lr 3.33e-06 gnorm 0.916 elapsed 595.5min peakvram 12.5GB
+UPDATE 6910/8226 lr 3.28e-06 gnorm 0.756 elapsed 596.5min peakvram 12.5GB
+UPDATE 6920/8226 lr 3.23e-06 gnorm 0.824 elapsed 597.3min peakvram 12.5GB
+UPDATE 6930/8226 lr 3.18e-06 gnorm 0.684 elapsed 598.2min peakvram 12.5GB
+UPDATE 6940/8226 lr 3.14e-06 gnorm 0.713 elapsed 599.0min peakvram 12.5GB
+UPDATE 6950/8226 lr 3.09e-06 gnorm 0.736 elapsed 599.8min peakvram 12.5GB
+UPDATE 6960/8226 lr 3.04e-06 gnorm 0.820 elapsed 600.7min peakvram 12.5GB
+UPDATE 6970/8226 lr 2.99e-06 gnorm 1.075 elapsed 601.5min peakvram 12.5GB
+UPDATE 6980/8226 lr 2.95e-06 gnorm 0.835 elapsed 602.4min peakvram 12.5GB
+UPDATE 6990/8226 lr 2.90e-06 gnorm 1.154 elapsed 603.2min peakvram 12.5GB
+UPDATE 7000/8226 lr 2.86e-06 gnorm 0.906 elapsed 604.0min peakvram 12.5GB
+epoch 0 step 56000/65802 loss 0.3312 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7010/8226 lr 2.81e-06 gnorm 0.689 elapsed 604.9min peakvram 12.5GB
+UPDATE 7020/8226 lr 2.77e-06 gnorm 0.809 elapsed 605.7min peakvram 12.5GB
+UPDATE 7030/8226 lr 2.72e-06 gnorm 1.147 elapsed 606.6min peakvram 12.5GB
+UPDATE 7040/8226 lr 2.68e-06 gnorm 1.018 elapsed 607.4min peakvram 12.5GB
+UPDATE 7050/8226 lr 2.63e-06 gnorm 0.874 elapsed 608.3min peakvram 12.5GB
+UPDATE 7060/8226 lr 2.59e-06 gnorm 0.668 elapsed 609.2min peakvram 12.5GB
+UPDATE 7070/8226 lr 2.54e-06 gnorm 0.493 elapsed 610.0min peakvram 12.5GB
+UPDATE 7080/8226 lr 2.50e-06 gnorm 0.834 elapsed 611.0min peakvram 12.5GB
+UPDATE 7090/8226 lr 2.46e-06 gnorm 0.710 elapsed 611.8min peakvram 12.5GB
+UPDATE 7100/8226 lr 2.42e-06 gnorm 0.610 elapsed 612.7min peakvram 12.5GB
+UPDATE 7110/8226 lr 2.37e-06 gnorm 0.812 elapsed 613.5min peakvram 12.5GB
+UPDATE 7120/8226 lr 2.33e-06 gnorm 0.818 elapsed 614.4min peakvram 12.5GB
+epoch 0 step 57000/65802 loss 0.3389 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7130/8226 lr 2.29e-06 gnorm 0.853 elapsed 615.3min peakvram 12.5GB
+UPDATE 7140/8226 lr 2.25e-06 gnorm 0.635 elapsed 616.1min peakvram 12.5GB
+UPDATE 7150/8226 lr 2.21e-06 gnorm 0.584 elapsed 617.0min peakvram 12.5GB
+UPDATE 7160/8226 lr 2.17e-06 gnorm 0.697 elapsed 617.9min peakvram 12.5GB
+UPDATE 7170/8226 lr 2.13e-06 gnorm 0.827 elapsed 618.8min peakvram 12.5GB
+UPDATE 7180/8226 lr 2.09e-06 gnorm 0.634 elapsed 619.6min peakvram 12.5GB
+UPDATE 7190/8226 lr 2.05e-06 gnorm 0.655 elapsed 620.5min peakvram 12.5GB
+UPDATE 7200/8226 lr 2.01e-06 gnorm 1.560 elapsed 621.4min peakvram 12.5GB
+UPDATE 7210/8226 lr 1.97e-06 gnorm 0.840 elapsed 622.3min peakvram 12.5GB
+UPDATE 7220/8226 lr 1.94e-06 gnorm 0.973 elapsed 623.0min peakvram 12.5GB
+UPDATE 7230/8226 lr 1.90e-06 gnorm 0.666 elapsed 623.8min peakvram 12.5GB
+UPDATE 7240/8226 lr 1.86e-06 gnorm 0.570 elapsed 624.7min peakvram 12.5GB
+UPDATE 7250/8226 lr 1.82e-06 gnorm 0.657 elapsed 625.5min peakvram 12.5GB
+epoch 0 step 58000/65802 loss 0.3219 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7260/8226 lr 1.79e-06 gnorm 0.692 elapsed 626.4min peakvram 12.5GB
+UPDATE 7270/8226 lr 1.75e-06 gnorm 0.535 elapsed 627.3min peakvram 12.5GB
+UPDATE 7280/8226 lr 1.71e-06 gnorm 0.935 elapsed 628.1min peakvram 12.5GB
+UPDATE 7290/8226 lr 1.68e-06 gnorm 0.854 elapsed 629.0min peakvram 12.5GB
+UPDATE 7300/8226 lr 1.64e-06 gnorm 0.645 elapsed 629.8min peakvram 12.5GB
+UPDATE 7310/8226 lr 1.61e-06 gnorm 0.958 elapsed 630.6min peakvram 12.5GB
+UPDATE 7320/8226 lr 1.57e-06 gnorm 0.590 elapsed 631.4min peakvram 12.5GB
+UPDATE 7330/8226 lr 1.54e-06 gnorm 0.601 elapsed 632.3min peakvram 12.5GB
+UPDATE 7340/8226 lr 1.51e-06 gnorm 0.716 elapsed 633.2min peakvram 12.5GB
+UPDATE 7350/8226 lr 1.47e-06 gnorm 0.864 elapsed 634.1min peakvram 12.5GB
+UPDATE 7360/8226 lr 1.44e-06 gnorm 0.917 elapsed 634.9min peakvram 12.5GB
+UPDATE 7370/8226 lr 1.41e-06 gnorm 0.664 elapsed 635.8min peakvram 12.5GB
+epoch 0 step 59000/65802 loss 0.3278 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7380/8226 lr 1.37e-06 gnorm 0.658 elapsed 636.7min peakvram 12.5GB
+UPDATE 7390/8226 lr 1.34e-06 gnorm 0.718 elapsed 637.5min peakvram 12.5GB
+UPDATE 7400/8226 lr 1.31e-06 gnorm 0.639 elapsed 638.4min peakvram 12.5GB
+UPDATE 7410/8226 lr 1.28e-06 gnorm 0.867 elapsed 639.3min peakvram 12.5GB
+UPDATE 7420/8226 lr 1.25e-06 gnorm 0.911 elapsed 640.1min peakvram 12.5GB
+UPDATE 7430/8226 lr 1.22e-06 gnorm 0.576 elapsed 641.0min peakvram 12.5GB
+UPDATE 7440/8226 lr 1.19e-06 gnorm 0.607 elapsed 641.9min peakvram 12.5GB
+UPDATE 7450/8226 lr 1.16e-06 gnorm 0.685 elapsed 642.7min peakvram 12.5GB
+UPDATE 7460/8226 lr 1.13e-06 gnorm 1.063 elapsed 643.5min peakvram 12.5GB
+UPDATE 7470/8226 lr 1.10e-06 gnorm 0.782 elapsed 644.4min peakvram 12.5GB
+UPDATE 7480/8226 lr 1.07e-06 gnorm 0.830 elapsed 645.2min peakvram 12.5GB
+UPDATE 7490/8226 lr 1.04e-06 gnorm 1.357 elapsed 646.0min peakvram 12.5GB
+UPDATE 7500/8226 lr 1.01e-06 gnorm 0.842 elapsed 646.8min peakvram 12.5GB
+epoch 0 step 60000/65802 loss 0.3326 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7510/8226 lr 9.87e-07 gnorm 0.856 elapsed 647.7min peakvram 12.5GB
+UPDATE 7520/8226 lr 9.59e-07 gnorm 0.729 elapsed 648.5min peakvram 12.5GB
+UPDATE 7530/8226 lr 9.33e-07 gnorm 0.722 elapsed 649.5min peakvram 12.5GB
+UPDATE 7540/8226 lr 9.06e-07 gnorm 0.663 elapsed 650.4min peakvram 12.5GB
+UPDATE 7550/8226 lr 8.80e-07 gnorm 0.696 elapsed 651.2min peakvram 12.5GB
+UPDATE 7560/8226 lr 8.54e-07 gnorm 0.851 elapsed 652.1min peakvram 12.5GB
+UPDATE 7570/8226 lr 8.29e-07 gnorm 0.530 elapsed 653.0min peakvram 12.5GB
+UPDATE 7580/8226 lr 8.04e-07 gnorm 0.608 elapsed 653.9min peakvram 12.5GB
+UPDATE 7590/8226 lr 7.80e-07 gnorm 0.745 elapsed 654.7min peakvram 12.5GB
+UPDATE 7600/8226 lr 7.55e-07 gnorm 0.919 elapsed 655.5min peakvram 12.5GB
+UPDATE 7610/8226 lr 7.32e-07 gnorm 0.765 elapsed 656.3min peakvram 12.5GB
+UPDATE 7620/8226 lr 7.08e-07 gnorm 0.818 elapsed 657.2min peakvram 12.5GB
+epoch 0 step 61000/65802 loss 0.3205 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7630/8226 lr 6.85e-07 gnorm 0.636 elapsed 658.0min peakvram 12.5GB
+UPDATE 7640/8226 lr 6.62e-07 gnorm 1.084 elapsed 658.9min peakvram 12.5GB
+UPDATE 7650/8226 lr 6.40e-07 gnorm 0.790 elapsed 659.8min peakvram 12.5GB
+UPDATE 7660/8226 lr 6.18e-07 gnorm 0.640 elapsed 660.6min peakvram 12.5GB
+UPDATE 7670/8226 lr 5.97e-07 gnorm 0.733 elapsed 661.5min peakvram 12.5GB
+UPDATE 7680/8226 lr 5.75e-07 gnorm 0.719 elapsed 662.3min peakvram 12.5GB
+UPDATE 7690/8226 lr 5.55e-07 gnorm 0.666 elapsed 663.2min peakvram 12.5GB
+UPDATE 7700/8226 lr 5.34e-07 gnorm 0.604 elapsed 664.0min peakvram 12.5GB
+UPDATE 7710/8226 lr 5.14e-07 gnorm 0.489 elapsed 664.9min peakvram 12.5GB
+UPDATE 7720/8226 lr 4.94e-07 gnorm 0.977 elapsed 665.7min peakvram 12.5GB
+UPDATE 7730/8226 lr 4.75e-07 gnorm 0.670 elapsed 666.6min peakvram 12.5GB
+UPDATE 7740/8226 lr 4.56e-07 gnorm 0.754 elapsed 667.5min peakvram 12.5GB
+UPDATE 7750/8226 lr 4.38e-07 gnorm 0.781 elapsed 668.4min peakvram 12.5GB
+epoch 0 step 62000/65802 loss 0.3208 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7760/8226 lr 4.20e-07 gnorm 1.204 elapsed 669.2min peakvram 12.5GB
+UPDATE 7770/8226 lr 4.02e-07 gnorm 0.822 elapsed 670.0min peakvram 12.5GB
+UPDATE 7780/8226 lr 3.84e-07 gnorm 0.858 elapsed 670.9min peakvram 12.5GB
+UPDATE 7790/8226 lr 3.67e-07 gnorm 0.651 elapsed 671.7min peakvram 12.5GB
+UPDATE 7800/8226 lr 3.51e-07 gnorm 0.585 elapsed 672.6min peakvram 12.5GB
+UPDATE 7810/8226 lr 3.35e-07 gnorm 0.641 elapsed 673.4min peakvram 12.5GB
+UPDATE 7820/8226 lr 3.19e-07 gnorm 0.661 elapsed 674.2min peakvram 12.5GB
+UPDATE 7830/8226 lr 3.03e-07 gnorm 0.890 elapsed 675.1min peakvram 12.5GB
+UPDATE 7840/8226 lr 2.88e-07 gnorm 1.056 elapsed 676.0min peakvram 12.5GB
+UPDATE 7850/8226 lr 2.73e-07 gnorm 0.718 elapsed 676.9min peakvram 12.5GB
+UPDATE 7860/8226 lr 2.59e-07 gnorm 0.861 elapsed 677.7min peakvram 12.5GB
+UPDATE 7870/8226 lr 2.45e-07 gnorm 0.625 elapsed 678.5min peakvram 12.5GB
+epoch 0 step 63000/65802 loss 0.3231 sup=2 tok/s 793 vram 12.5GB
+UPDATE 7880/8226 lr 2.32e-07 gnorm 0.754 elapsed 679.3min peakvram 12.5GB
+UPDATE 7890/8226 lr 2.18e-07 gnorm 1.034 elapsed 680.2min peakvram 12.5GB
+UPDATE 7900/8226 lr 2.06e-07 gnorm 0.674 elapsed 681.1min peakvram 12.5GB
+UPDATE 7910/8226 lr 1.93e-07 gnorm 0.702 elapsed 681.9min peakvram 12.5GB
+UPDATE 7920/8226 lr 1.81e-07 gnorm 0.895 elapsed 682.8min peakvram 12.5GB
+UPDATE 7930/8226 lr 1.70e-07 gnorm 0.667 elapsed 683.6min peakvram 12.5GB
+UPDATE 7940/8226 lr 1.58e-07 gnorm 0.902 elapsed 684.5min peakvram 12.5GB
+UPDATE 7950/8226 lr 1.47e-07 gnorm 0.763 elapsed 685.3min peakvram 12.5GB
+UPDATE 7960/8226 lr 1.37e-07 gnorm 0.670 elapsed 686.2min peakvram 12.5GB
+UPDATE 7970/8226 lr 1.27e-07 gnorm 0.672 elapsed 687.0min peakvram 12.5GB
+UPDATE 7980/8226 lr 1.17e-07 gnorm 1.096 elapsed 687.8min peakvram 12.5GB
+UPDATE 7990/8226 lr 1.08e-07 gnorm 0.840 elapsed 688.7min peakvram 12.5GB
+UPDATE 8000/8226 lr 9.89e-08 gnorm 0.941 elapsed 689.5min peakvram 12.5GB
+epoch 0 step 64000/65802 loss 0.3298 sup=2 tok/s 793 vram 12.5GB
+UPDATE 8010/8226 lr 9.03e-08 gnorm 0.755 elapsed 690.4min peakvram 12.5GB
+UPDATE 8020/8226 lr 8.22e-08 gnorm 0.781 elapsed 691.2min peakvram 12.5GB
+UPDATE 8030/8226 lr 7.44e-08 gnorm 0.920 elapsed 692.1min peakvram 12.5GB
+UPDATE 8040/8226 lr 6.70e-08 gnorm 0.652 elapsed 692.9min peakvram 12.5GB
+UPDATE 8050/8226 lr 6.00e-08 gnorm 0.774 elapsed 693.8min peakvram 12.5GB
+UPDATE 8060/8226 lr 5.34e-08 gnorm 0.638 elapsed 694.7min peakvram 12.5GB
+UPDATE 8070/8226 lr 4.71e-08 gnorm 0.731 elapsed 695.5min peakvram 12.5GB
+UPDATE 8080/8226 lr 4.13e-08 gnorm 0.696 elapsed 696.4min peakvram 12.5GB
+UPDATE 8090/8226 lr 3.58e-08 gnorm 0.891 elapsed 697.2min peakvram 12.5GB
+UPDATE 8100/8226 lr 3.08e-08 gnorm 1.003 elapsed 698.1min peakvram 12.5GB
+UPDATE 8110/8226 lr 2.61e-08 gnorm 0.791 elapsed 698.9min peakvram 12.5GB
+UPDATE 8120/8226 lr 2.18e-08 gnorm 0.959 elapsed 699.7min peakvram 12.5GB
+epoch 0 step 65000/65802 loss 0.3247 sup=2 tok/s 793 vram 12.5GB
+UPDATE 8130/8226 lr 1.79e-08 gnorm 0.756 elapsed 700.6min peakvram 12.5GB
+UPDATE 8140/8226 lr 1.43e-08 gnorm 0.545 elapsed 701.5min peakvram 12.5GB
+UPDATE 8150/8226 lr 1.12e-08 gnorm 1.803 elapsed 702.4min peakvram 12.5GB
+UPDATE 8160/8226 lr 8.44e-09 gnorm 1.031 elapsed 703.2min peakvram 12.5GB
+UPDATE 8170/8226 lr 6.08e-09 gnorm 0.647 elapsed 704.1min peakvram 12.5GB
+UPDATE 8180/8226 lr 4.10e-09 gnorm 0.702 elapsed 705.0min peakvram 12.5GB
+UPDATE 8190/8226 lr 2.51e-09 gnorm 0.869 elapsed 705.9min peakvram 12.5GB
+UPDATE 8200/8226 lr 1.31e-09 gnorm 0.611 elapsed 706.7min peakvram 12.5GB
+UPDATE 8210/8226 lr 4.96e-10 gnorm 0.780 elapsed 707.6min peakvram 12.5GB
+UPDATE 8220/8226 lr 6.97e-11 gnorm 0.628 elapsed 708.4min peakvram 12.5GB
+DONE {"steps": 65802, "updates": 8225, "skipped_batches": 0, "minutes": 708.89, "tokens": 33715546, "world_size": 1, "grad_norm_mean": 1.1692676773948147}

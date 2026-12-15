@@ -1,0 +1,22 @@
+diff --git a/aten/src/ATen/native/cuda/ScaledBlas.cpp b/aten/src/ATen/native/cuda/ScaledBlas.cpp
+index f06c1b9..b25e131 100644
+--- a/aten/src/ATen/native/cuda/ScaledBlas.cpp
++++ b/aten/src/ATen/native/cuda/ScaledBlas.cpp
+@@ -372,10 +372,16 @@ _scaled_gemm(
+       scaling_choice_a,
+       scaling_choice_b);
+   const auto out_dtype_ = args.result->scalar_type();
+-  // H100 only supports row-major x column-major, but all permutaitons are supported on Blackwells
++  // H100 only supports row-major x column-major, but all permutaitons are supported on Blackwells.
++  // On ROCm the TunableOp path instantiates all four permutations (see the TUNABLE_DISPATCH
++  // arms in _tunable_scaled_gemm_rocm), so the H100 restriction does not apply. Keeping it
++  // forced callers to hold TWO physical copies of every frozen weight -- one per product --
++  // which at 1 byte/elem is 2 bytes/param, i.e. exactly bf16 with none of the saving.
++#ifndef USE_ROCM
+   if (scaled_mm_arch_allowed(/*sm90_only=*/true, /*sm100_only=*/false)) {
+     TORCH_CHECK(args.transa == 't' && args.transb == 'n', "Only multiplication of row-major and column-major matrices is supported by cuBLASLt");
+   }
++#endif
+ // ROCM enables the TunableOp path only
+ // but can fallback to at::cuda::blas::scaled_gemm
+ #ifdef USE_ROCM
